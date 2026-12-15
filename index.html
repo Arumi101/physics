@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f7f8">
-  <title>Динамика поступательного движения · Импульс</title>
-  <meta name="description" content="67 задач с теорией, формулами и разбором решений для подготовки к коллоквиуму по физике.">
+  <title>Динамика поступательного и вращательного движения · Импульс</title>
+  <meta name="description" content="105 задач по динамике поступательного и вращательного движения с формулами, теорией и разбором решений. Пакеты А1–А11 и расчётные задачи В1.">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MiA0MiIgZmlsbD0ibm9uZSI+CjxnIHRyYW5zZm9ybT0icm90YXRlKC0zNyAyMSAyMSkiIHN0cm9rZT0iIzAyOTk3NCIgc3Ryb2tlLXdpZHRoPSIyLjciPgo8ZWxsaXBzZSBjeD0iMjEiIGN5PSIyMSIgcng9IjIwIiByeT0iOC4yIi8+CjxlbGxpcHNlIGN4PSIyMSIgY3k9IjIxIiByeD0iMjAiIHJ5PSI4LjIiIHRyYW5zZm9ybT0icm90YXRlKDYwIDIxIDIxKSIvPgo8ZWxsaXBzZSBjeD0iMjEiIGN5PSIyMSIgcng9IjIwIiByeT0iOC4yIiB0cmFuc2Zvcm09InJvdGF0ZSgxMjAgMjEgMjEpIi8+PC9nPgo8Y2lyY2xlIGN4PSIyMSIgY3k9IjIxIiByPSIzLjMiIGZpbGw9IiMwMjk5NzQiLz48L3N2Zz4K">
   
   
@@ -343,6 +343,60 @@ details[open] summary svg{transform:rotate(180deg)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+/* The pack shortcuts stay visible at every width, including small phones. */
+.pack-bar{display:flex;align-items:center;gap:18px;margin-block:0 var(--gap)}
+.pack-bar strong{font:760 1.06rem/1.3 var(--display);letter-spacing:-.02em}
+#packs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;flex:1}
+#packs a{display:grid;place-items:center;min-height:42px;padding:4px 0;font-size:.94rem;font-weight:590;background:var(--paper);color:var(--quiet);border:1px solid var(--border);border-radius:11px;transition:background .16s ease,color .16s ease,border-color .16s ease}
+#packs a[aria-current]{background:var(--solid);border-color:var(--solid);color:white}
+.open-list{font-size:.92rem;font-weight:590;color:var(--accent);min-height:40px}
+.collection small{white-space:nowrap;font-size:.86rem}
+.wide-diagram{display:flex;flex-direction:column;align-items:stretch}
+.wide-diagram .diagram{padding:10px 6px}
+.wide-diagram .diagram img{max-height:178px}
+.triples .pair-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+.triples .option{font-size:.98rem}
+@media (hover:hover){
+ #packs a:not([aria-current]):hover{color:var(--accent);background:var(--mint);border-color:var(--accent)}
+ .open-list:hover{text-decoration:underline;text-underline-offset:4px}
+}
+@media(max-width:980px){
+ .pack-bar{gap:13px}
+ #packs{gap:6px}
+}
+@media(max-width:860px){
+ .pack-bar>strong,.pack-bar .open-list{display:none}
+}
+@media(max-width:700px){
+ #packs{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+ #packs a{min-height:40px;border-radius:10px;font-size:.91rem}
+ .collection h3{font-size:1.04rem}
+ .triples .pair-options:has(.option-text:not(:has(.katex))){grid-template-columns:1fr}
+ .triples .option{min-height:46px}
+ .task-heading{display:grid;grid-template-columns:1fr auto;gap:9px}
+ .task-heading .tag{grid-row:2;grid-column:1/-1;max-width:100%;width:fit-content;font-size:.8125rem;padding:5px 10px}
+ .task-heading .star{grid-row:1;grid-column:2}
+ .banner h1{width:53%;max-width:none;line-height:1.14;font-size:clamp(1.37rem,4vw,1.58rem)}
+ .banner>div{width:100%}
+ .mechanics{width:45%}
+}
+@media(max-width:520px){
+ .banner h1{font-size:clamp(1.15rem,5.25vw,1.42rem);width:56%}
+ .banner{padding:15px 16px}
+ .mechanics{width:44%;right:-1%;bottom:15%}
+ #packs a{min-height:41px}
+ .numbers button{font-size:.885rem}
+ .pair-options .option{overflow-wrap:normal}
+ .explanation .katex{font-size:1.09em}
+}
+@media(max-width:390px){
+ .mechanics{width:41%;right:-1%}
+ .banner{padding-inline:13px}
+ .banner h1{width:61%;font-size:clamp(1.1rem,5.25vw,1.3rem)}
+ #packs{gap:6px}
+ .numbers{gap:6px}
+ .numbers button{font-size:.85rem}
+}
 
 </style>
   <script>try { if (localStorage.getItem('impulse-dark')==='yes') document.documentElement.dataset.theme='dark' }catch{}</script>
@@ -367,9 +421,14 @@ details[open] summary svg{transform:rotate(180deg)}
     <section class="banner">
       <div>
         <div class="kicker"><i data-icon="cap"></i>Подготовка к коллоквиуму</div>
-        <h1>Динамика поступательного<br class="wide-break"> движения</h1>
+        <h1>Динамика поступательного<br class="wide-break"> и вращательного движения</h1>
       </div>
       <img class="mechanics" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMjE4IiBmaWxsPSJub25lIj4KPGRlZnM+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImZhY2UiIHgxPSIwLjEiIHkxPSIwIiB4Mj0iMC45IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzk4ZjFjOCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRlZDU5ZSIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9InRvcCIgeDE9Ii44IiB5MT0iMCIgeDI9Ii4yIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2NmZmZlNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E4ZjRjZSIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9InNpZGUiIHgxPSIuNiIgeTE9IjAiIHgyPSIuMiIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMyM2JkOGEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMGEwNzMiLz48L2xpbmVhckdyYWRpZW50PgogPGxpbmVhckdyYWRpZW50IGlkPSJyYW1wIiB4MT0iMCIgeTE9Ii41IiB4Mj0iMSIgeTI9Ii41Ij48c3RvcCBzdG9wLWNvbG9yPSIjYmRlY2RhIiBzdG9wLW9wYWNpdHk9Ii4yIi8+PHN0b3Agb2Zmc2V0PSIuNiIgc3RvcC1jb2xvcj0iIzY2ZGNiMCIgc3RvcC1vcGFjaXR5PSIuNTgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNhNWVmY2UiIHN0b3Atb3BhY2l0eT0iLjI4Ii8+PC9saW5lYXJHcmFkaWVudD4KIDxwYXR0ZXJuIGlkPSJkb3RzIiB3aWR0aD0iMy4zIiBoZWlnaHQ9IjMuMyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iLjg1IiBjeT0iLjg1IiByPSIuNTkiIGZpbGw9IiMwMDZjNGYiLz48L3BhdHRlcm4+CiA8cGF0dGVybiBpZD0ic3RyaXBlcyIgd2lkdGg9IjcuNSIgaGVpZ2h0PSI4IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNMSAwbC03IDhNOCAwTDEgOE0xNSAwTDggOCIgc3Ryb2tlPSIjMjg2NTU3IiBzdHJva2Utd2lkdGg9IjEiLz48L3BhdHRlcm4+CiA8cGF0dGVybiBpZD0ic2xpbSIgd2lkdGg9IjQiIGhlaWdodD0iOCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTEgMGwtNCA4TTUgMEwxIDgiIHN0cm9rZT0iIzEwNDkzZiIgc3Ryb2tlLW9wYWNpdHk9Ii42NCIgc3Ryb2tlLXdpZHRoPSIuODUiLz48L3BhdHRlcm4+CiA8bWFya2VyIGlkPSJhcnJvdyIgbWFya2VyV2lkdGg9IjEyIiBtYXJrZXJIZWlnaHQ9IjExIiB2aWV3Qm94PSIwIDAgMTIgMTEiIHJlZlg9IjEwLjgiIHJlZlk9IjUuNSIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxwYXRoIGQ9Ik0wIDBMMTIgNS41IDAgMTEgMi40IDUuNVoiIGZpbGw9IiMxMDJmMmQiLz48L21hcmtlcj4KPC9kZWZzPgo8ZyBzdHJva2U9IiMxNDQ3M2YiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiA8cGF0aCBkPSJNMjQgMjAxLjVINDgxIiBzdHJva2UtZGFzaGFycmF5PSI2IDYiIHN0cm9rZS13aWR0aD0iMS4yNSIgb3BhY2l0eT0iLjgiLz4KIDxwYXRoIGQ9Ik05MiAxODZhNjAgNjAgMCAwIDEgMi4xIDE1IiBzdHJva2Utd2lkdGg9IjEuNSIvPgogPHBhdGggZD0iTTQ2OCA4NXYxMTYuNU00MzIgMjAxLjV2LTM2IiBzdHJva2UtZGFzaGFycmF5PSI1IDYiIG9wYWNpdHk9Ii40Ii8+CiA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNzcgMTM2LjUpIHJvdGF0ZSgtMTUpIj4KICA8cGF0aCBkPSJNLTI1MSAwSDIxMmwzNCAtMTVoLTQ2M1oiIGZpbGw9InVybCgjcmFtcCkiIHN0cm9rZT0ibm9uZSIvPgogIDxwYXRoIGQ9Ik0tMjE3IC0xNWg0NjMiIG9wYWNpdHk9Ii41OCIvPgogIDxwYXRoIGQ9Ik0tMjUxIDBIMjEydjExaC00NjNaIiBmaWxsPSJ1cmwoI3N0cmlwZXMpIiBvcGFjaXR5PSIuNzIiIHN0cm9rZT0ibm9uZSIvPgogIDxwYXRoIGQ9Ik0tMjUxIDBIMjEyIiBzdHJva2Utd2lkdGg9IjIuMyIgc3Ryb2tlPSIjMTYzOTMyIi8+CiAgPHBhdGggZD0iTS0xMzggLTE1aDIyM0w0MiAwSC0xNzJaIiBmaWxsPSIjMWU4NjY5IiBmaWxsLW9wYWNpdHk9Ii4yOSIgc3Ryb2tlPSJub25lIi8+CiAgPHBhdGggZD0iTS04MiAtMTVINzhMNDIgMEgtMTE2WiIgZmlsbD0idXJsKCNzbGltKSIgc3Ryb2tlPSJub25lIi8+CiAgPHBhdGggZD0iTS0xNzUgLTU0aDcwbTE1IDBoMjVtLTc0IC0xM2g3Nm0tMzQgNTFoNDJtLTE2OSAtMjRoMThtMTUgMGgxMzNtLTEwMSAxMGgzNG0xMCAwaDQzIiBzdHJva2U9IiMwMDhkNmYiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPGcgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2U9IiMxMTM5MmYiPgogICA8cGF0aCBkPSJNLTQyIC04NEg0Mkw3NiAtOTlILThaIiBmaWxsPSJ1cmwoI3RvcCkiLz4KICAgPHBhdGggZD0iTTQyIDBsMzQgLTE1di04NEw0MiAtODRaIiBmaWxsPSJ1cmwoI3NpZGUpIi8+CiAgIDxwYXRoIGQ9Ik00MiAwbDM0IC0xNXYtODRMNDIgLTg0WiIgZmlsbD0idXJsKCNzbGltKSIgb3BhY2l0eT0iLjY2Ii8+CiAgIDxyZWN0IHg9Ii00MiIgeT0iLTg0IiB3aWR0aD0iODQiIGhlaWdodD0iODQiIGZpbGw9InVybCgjZmFjZSkiLz4KICAgPHBhdGggZD0iTS00MSAtMUg0MVYtODJaIiBmaWxsPSJ1cmwoI2RvdHMpIiBvcGFjaXR5PSIuMzMiIHN0cm9rZT0ibm9uZSIvPgogICA8cGF0aCBkPSJNLTM4IC0zVi04MEgzOSIgc3Ryb2tlPSIjZGNmZmYyIiBvcGFjaXR5PSIuNzIiIHN0cm9rZS13aWR0aD0iMS40NSIvPgogIDwvZz4KICA8cGF0aCBkPSJNMCAtNDJoMTcxTTAgLTQydi04NyIgc3Ryb2tlPSIjMTAyZjJkIiBzdHJva2Utd2lkdGg9IjIuNDUiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPHBhdGggZD0iTTAgLTQyaC00Mk0wIC00MnY0MiIgc3Ryb2tlPSIjMTU0NTNiIiBvcGFjaXR5PSIuNjIiIHN0cm9rZS1kYXNoYXJyYXk9IjQuNSA0LjUiLz4KICA8Y2lyY2xlIGN5PSItNDIiIHI9IjQiIGZpbGw9IiMxMDJmMmQiLz4KIDwvZz4KIDxwYXRoIGQ9Ik0yNjYuMTMgOTUuOTNWMTk2IiBzdHJva2U9IiMxMDJmMmQiIHN0cm9rZS13aWR0aD0iMi40NSIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KPC9nPgo8ZyBmb250LWZhbWlseT0iR2VvcmdpYSxUaW1lcyBOZXcgUm9tYW4sc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZpbGw9IiMxMzNiMzQiIGZvbnQtc3R5bGU9Iml0YWxpYyI+CiA8dGV4dCB4PSIyMTIiIHk9IjI3Ij5OPC90ZXh0PgogPHRleHQgeD0iNDM5IiB5PSI1NSI+RjwvdGV4dD4KIDx0ZXh0IHg9IjI3NiIgeT0iMTg3Ij5tZzwvdGV4dD4KIDx0ZXh0IHg9IjEwNCIgeT0iMTk2IiBmb250LXNpemU9IjIyIj7OsTwvdGV4dD4KPC9nPgo8L3N2Zz4K" alt="" width="520" height="218">
+    </section>
+    <section class="pack-bar" aria-label="Пакеты задач">
+      <strong>Пакеты</strong>
+      <div id="packs"></div>
+      <button class="open-list" data-do="all"><i data-icon="grid"></i>Все задачи</button>
     </section>
     <div class="layout">
       <article id="exercise" class="card exercise" aria-labelledby="question-title"></article>
@@ -1397,6 +1456,623 @@ const questions = [
     "theory": "Работа равна площади под графиком проекции силы на направление движения в зависимости от пути. Если сила растёт линейно, эта площадь равна площади трапеции.",
     "solution": "Средняя по пути сила $F_{\\text{ср}}=\\frac{F_1+F_2}{2}=20$ Н. Умножим её на длину пути $s$. Получаем $A=F_{\\text{ср}}s=20\\cdot2=40$ Дж.",
     "topic": "Работа силы"
+  },
+  {
+    "id": "A8.1",
+    "q": "Чем является момент инерции тела при вращательном движении?",
+    "choices": [
+      "Мерой инертности тела",
+      "Количеством движения",
+      "Мерой воздействия одного тела на другое",
+      "Мерой взаимодействия тел"
+    ],
+    "answer": 0,
+    "theory": "Момент инерции $I$ показывает, насколько трудно изменить угловую скорость тела вокруг выбранной оси. Он зависит от распределения массы относительно этой оси.",
+    "solution": "Для вращения вокруг неподвижной оси $M_z=I\\varepsilon$. При одном и том же моменте сил $M_z$ тело с большим $I$ получает меньшее угловое ускорение $\\varepsilon$. Поэтому момент инерции служит мерой инертности тела при вращении.",
+    "topic": "Момент инерции"
+  },
+  {
+    "id": "A8.2",
+    "q": "Как определяется момент силы относительно точки?",
+    "choices": [
+      "Векторное произведение силы на радиус-вектор точки её приложения",
+      "Скалярное произведение вектора силы и радиус-вектора точки её приложения",
+      "Векторное произведение радиус-вектора точки приложения силы на вектор силы",
+      "Произведение вектора углового ускорения на момент инерции тела"
+    ],
+    "answer": 2,
+    "theory": "Радиус-вектор $\\vec r$ проводят от точки, относительно которой ищут момент, к точке приложения силы $\\vec F$. Момент силы — вектор, перпендикулярный плоскости этих двух векторов.",
+    "solution": "Искомый вектор даёт именно векторное произведение $\\vec M=\\vec r\\times\\vec F$. Порядок множителей задаёт направление момента по правилу правой руки. Скалярное произведение даёт число, поэтому для определения вектора момента оно не подходит.",
+    "topic": "Момент силы"
+  },
+  {
+    "id": "A8.3",
+    "q": "Какая величина линейно изменяется со временем под действием постоянного ненулевого суммарного момента внешних сил?",
+    "choices": [
+      "Момент инерции",
+      "Угловое ускорение",
+      "Кинетическая энергия",
+      "Момент импульса"
+    ],
+    "answer": 3,
+    "theory": "Суммарный момент внешних сил относительно неподвижной точки равен производной момента импульса по времени, $\\vec M=\\frac{d\\vec L}{dt}$.",
+    "solution": "За каждый промежуток времени $\\Delta t$ момент импульса меняется на $\\Delta\\vec L=\\vec M\\Delta t$. При постоянном $\\vec M$ получаем $\\vec L(t)=\\vec L_0+\\vec M t$. Это линейная зависимость от времени.",
+    "topic": "Момент импульса"
+  },
+  {
+    "id": "A8.4",
+    "q": "От чего не зависит момент инерции однородного твёрдого тела?",
+    "choices": [
+      "От выбора оси",
+      "От массы тела",
+      "От формы тела",
+      "От углового ускорения"
+    ],
+    "answer": 3,
+    "theory": "Момент инерции относительно выбранной оси равен $I=\\int r^2\\,dm$, где $r$ — расстояние от элемента массы $dm$ до оси.",
+    "solution": "Масса и форма тела определяют, как распределены элементы $dm$. Выбор оси задаёт расстояния $r$. Изменение углового ускорения при неизменных форме тела и оси вращения не меняет ни одну из этих величин.",
+    "topic": "Момент инерции"
+  },
+  {
+    "id": "A8.5",
+    "q": "Выберите уравнение динамики вращательного движения твёрдого тела вокруг неподвижной оси. Считайте, что момент приложенной силы направлен вдоль оси вращения.",
+    "choices": [
+      "$\\vec M=[\\vec r,\\vec F]$",
+      "$\\vec F=m\\vec a$",
+      "$I\\vec\\varepsilon=[\\vec r,\\vec F]$",
+      "$\\vec L=I\\vec\\omega$"
+    ],
+    "answer": 2,
+    "theory": "Для вращения вокруг неподвижной оси $I\\varepsilon=M_z$. Здесь $I$ — момент инерции относительно оси, $\\varepsilon$ — угловое ускорение, $M_z$ — проекция суммарного момента сил на ось.",
+    "solution": "В данном случае момент силы $\\vec M=[\\vec r,\\vec F]$ направлен вдоль оси вращения. Подставляем его в уравнение динамики и получаем $I\\vec\\varepsilon=[\\vec r,\\vec F]$. Квадратные скобки обозначают векторное произведение.",
+    "topic": "Динамика вращения"
+  },
+  {
+    "id": "A8.6",
+    "q": "Какое выражение определяет вектор момента силы относительно точки через радиус-вектор $\\vec r$ точки приложения силы и саму силу $\\vec F$?",
+    "choices": [
+      "$M=F\\cdot d$",
+      "$\\vec M=[\\vec r,\\vec F]$",
+      "$\\vec M=I\\vec\\varepsilon$",
+      "$\\vec M=\\frac{d\\vec L}{dt}$"
+    ],
+    "answer": 1,
+    "theory": "Вектор момента силы определяют векторным произведением. Его модуль равен $rF\\sin\\alpha$, где $\\alpha$ — угол между радиус-вектором и силой.",
+    "solution": "Берём векторное произведение в порядке $\\vec r$, затем $\\vec F$. Получаем $\\vec M=[\\vec r,\\vec F]$. Произведение силы на плечо $Fd$ даёт только модуль момента. Остальные выражения описывают связь момента с изменением движения.",
+    "topic": "Момент силы"
+  },
+  {
+    "id": "A8.7",
+    "q": "Какое выражение соответствует определению момента силы относительно точки?",
+    "choices": [
+      "$\\vec M=[\\vec r,\\vec F]$",
+      "$\\vec M=[\\vec F,\\vec r]$",
+      "$\\vec M=I\\vec\\varepsilon$",
+      "$M=\\frac{dA}{d\\varphi}$"
+    ],
+    "answer": 0,
+    "theory": "В записи $[\\vec a,\\vec b]$ квадратные скобки обозначают векторное произведение. При перестановке множителей результат меняет знак.",
+    "solution": "По определению сначала берут радиус-вектор от выбранной точки к месту приложения силы, затем вектор силы. Получаем $\\vec M=[\\vec r,\\vec F]$. Обратный порядок $[\\vec F,\\vec r]$ даёт противоположный вектор.",
+    "topic": "Момент силы"
+  },
+  {
+    "id": "A8.8",
+    "q": "Момент инерции тела массой $m$ относительно оси через центр масс равен $I_0$. Как найти момент инерции относительно параллельной оси на расстоянии $d$ от первой?",
+    "choices": [
+      "$I=I_0+md^2$",
+      "$I=I_0-md^2$",
+      "$I=mr^2$",
+      "$I=I_0+\\frac{1}{2}md^2$"
+    ],
+    "answer": 0,
+    "theory": "По теореме Штейнера при параллельном переносе оси из центра масс к моменту инерции добавляется произведение массы тела на квадрат расстояния между осями.",
+    "solution": "Расстояние между осями равно $d$, поэтому добавка составляет $md^2$. Получаем $I=I_0+md^2$. При $d=0$ обе оси совпадают и формула даёт исходное значение $I_0$.",
+    "topic": "Теорема Штейнера"
+  },
+  {
+    "id": "A8.9",
+    "q": "В точке $A$ к диску радиусом $1$ м приложены силы $F_1=2$ Н и $F_2=3$ Н. Ось вращения проходит через точку $O$ перпендикулярно плоскости рисунка. Чему равен модуль суммы моментов сил относительно этой оси?",
+    "choices": [
+      "$0$ Н·м",
+      "$2$ Н·м",
+      "$3$ Н·м",
+      "$5$ Н·м"
+    ],
+    "answer": 2,
+    "theory": "Модуль момента силы равен $M=Fd$, где плечо $d$ — кратчайшее расстояние от оси до линии действия силы. Если сила направлена вдоль радиуса, её момент равен нулю.",
+    "solution": "Сила $\\vec F_1$ направлена к центру $O$, поэтому $M_1=0$. Сила $\\vec F_2$ перпендикулярна радиусу $OA$, и её плечо равно $1$ м. Суммарный момент равен $F_2R=3\\cdot1=3$ Н·м.",
+    "topic": "Момент силы",
+    "figure": [
+      "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODcgMTg2IiB3aWR0aD0iMTg3IiBoZWlnaHQ9IjE4NiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuLCBMaWJlcmF0aW9uIFNlcmlmLCBzZXJpZiIgcm9sZT0iaW1nIj4KPHRpdGxlPtCh0LjQu9CwIEbigoEg0LTQtdC50YHRgtCy0YPQtdGCINC40Lcg0LrRgNCw0LnQvdC10Lkg0L/RgNCw0LLQvtC5INGC0L7Rh9C60Lgg0JAg0Log0YbQtdC90YLRgNGDINC00LjRgdC60LAgTywg0YHQuNC70LAgRuKCgiDigJQg0LjQtyDQkCDQstCy0LXRgNGFINC/0L4g0LrQsNGB0LDRgtC10LvRjNC90L7QuS48L3RpdGxlPgo8Y2lyY2xlIGN4PSI4MyIgY3k9IjEwMyIgcj0iNjkiIGZpbGw9IiNkY2YzZWQiIHN0cm9rZT0iIzFiMzQzNSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KPGNpcmNsZSBjeD0iODMiIGN5PSIxMDMiIHI9IjY2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS4xIi8+CjxwYXRoIGQ9Ik0xNTIgMTAzIEw5MiAxMDMiIHN0cm9rZT0iIzAwOTc3NiIgc3Ryb2tlLXdpZHRoPSIyLjQiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik04MyAxMDMgTDkzIDEwNy42IDkzIDk4LjRaIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMCIgZmlsbD0iIzAwOTc3NiIgLz4KPHBhdGggZD0iTTE1MiAxMDMgTDE1MiA0MyIgc3Ryb2tlPSIjMDA5Nzc2IiBzdHJva2Utd2lkdGg9IjIuNCIgZmlsbD0ibm9uZSIgLz4KPHBhdGggZD0iTTE1MiAzNCBMMTQ3LjQgNDQgMTU2LjYgNDRaIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMCIgZmlsbD0iIzAwOTc3NiIgLz4KPGNpcmNsZSBjeD0iODMiIGN5PSIxMDMiIHI9IjMuMiIgZmlsbD0iIzFiMzQzNSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPHRleHQgeD0iNzAiIHk9IjExOCIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzEwMjkyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zdHlsZT0iaXRhbGljIj5PPC90ZXh0Pgo8Y2lyY2xlIGN4PSIxNTIiIGN5PSIxMDMiIHI9IjMuMiIgZmlsbD0iIzFiMzQzNSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPHRleHQgeD0iMTY2IiB5PSIxMDkiIGZvbnQtc2l6ZT0iMTkiIGZpbGw9IiMxMDI5MjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc3R5bGU9Iml0YWxpYyI+QTwvdGV4dD4KPHRleHQgeD0iMTEwIiB5PSI5NSIgZm9udC1zaXplPSIxNy41IiBmaWxsPSIjMDA3NTVmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXN0eWxlPSJpdGFsaWMiPkY8L3RleHQ+Cjx0ZXh0IHg9IjExNy4zNSIgeT0iOTguNSIgZm9udC1zaXplPSIxMS45IiBmaWxsPSIjMDA3NTVmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xPC90ZXh0Pgo8cGF0aCBkPSJNMTA1LjQ1IDgzLjI3NSBMMTE0LjUzIDgzLjI4IiBzdHJva2U9IiMwMDc1NWYiIHN0cm9rZS13aWR0aD0iMS4wNSIgZmlsbD0ibm9uZSIgLz4KPHBhdGggZD0iTTExNy41MjUgODMuMjc1IEwxMTMuNTMgODAuOTggMTEzLjUzIDg1LjU4WiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjAiIGZpbGw9IiMwMDc1NWYiIC8+Cjx0ZXh0IHg9IjE2MiIgeT0iMjYiIGZvbnQtc2l6ZT0iMTcuNSIgZmlsbD0iIzAwNzU1ZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zdHlsZT0iaXRhbGljIj5GPC90ZXh0Pgo8dGV4dCB4PSIxNjkuMzUiIHk9IjI5LjUiIGZvbnQtc2l6ZT0iMTEuOSIgZmlsbD0iIzAwNzU1ZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjwvdGV4dD4KPHBhdGggZD0iTTE1Ny40NSAxNC4yNzQ5OTk5OTk5OTk5OTkgTDE2Ni41MyAxNC4yNyIgc3Ryb2tlPSIjMDA3NTVmIiBzdHJva2Utd2lkdGg9IjEuMDUiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik0xNjkuNTI1IDE0LjI3NDk5OTk5OTk5OTk5OSBMMTY1LjUzIDExLjk3IDE2NS41MyAxNi41OFoiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwIiBmaWxsPSIjMDA3NTVmIiAvPgo8L3N2Zz4K",
+      "Сила F₁ действует из крайней правой точки А к центру диска O, сила F₂ — из А вверх по касательной."
+    ]
+  },
+  {
+    "id": "A8.10",
+    "q": "На рисунке показаны пять способов приложить одинаковые по модулю силы к диску с осью вращения через точку $O$. В каком случае модуль суммарного момента сил относительно оси максимален?",
+    "choices": [
+      "$1$",
+      "$2$",
+      "$3$",
+      "$4$",
+      "$5$"
+    ],
+    "answer": 0,
+    "theory": "Момент каждой силы по модулю равен произведению силы на её плечо. Силы, поворачивающие диск в разные стороны, создают моменты противоположных знаков.",
+    "solution": "В случае 1 сила направлена по касательной и её плечо равно радиусу $R$, поэтому момент равен $FR$. В случае 2 плечо нулевое, а в случае 3 оно меньше $R$. В случаях 4 и 5 моменты направлены противоположно и компенсируют друг друга полностью или частично. Наибольший момент даёт случай 1.",
+    "topic": "Момент силы",
+    "figure": [
+      "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOTggMTIxIiB3aWR0aD0iMjk4IiBoZWlnaHQ9IjEyMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuLCBMaWJlcmF0aW9uIFNlcmlmLCBzZXJpZiIgcm9sZT0iaW1nIj4KPHRpdGxlPtCf0Y/RgtGMINGB0YXQtdC8LiAxIOKAlCDRgdC40LvQsCDQstC90LjQtyDQv9C+INC70LXQstC+0Lkg0LrQsNGB0LDRgtC10LvRjNC90L7QuS4gMiDigJQg0LLQstC10YDRhSDRh9C10YDQtdC3INC+0YHRjC4gMyDigJQg0LPQvtGA0LjQt9C+0L3RgtCw0LvRjNC90L4g0LLQv9GA0LDQstC+INC90LjQttC1INCy0LXRgNGF0L3QtdC5INGC0L7Rh9C60LguIDQg4oCUINCy0L3QuNC3INC/0L4g0L7QsdC10LjQvCDQutCw0YHQsNGC0LXQu9GM0L3Ri9C8LiA1IOKAlCDQstC90LjQtyDRgdC70LXQstCwINC/0L4g0LrQsNGB0LDRgtC10LvRjNC90L7QuSDQuCDRgdC/0YDQsNCy0LAg0LHQu9C40LbQtSDQuiDRhtC10L3RgtGA0YMuPC90aXRsZT4KPGNpcmNsZSBjeD0iMjkiIGN5PSI1NSIgcj0iMTkiIGZpbGw9IiNkY2YzZWQiIHN0cm9rZT0iIzFiMzQzNSIgc3Ryb2tlLXdpZHRoPSIxLjMiLz4KPGNpcmNsZSBjeD0iMjkiIGN5PSI1NSIgcj0iMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjEiLz4KPHBhdGggZD0iTTEwIDU1IEwxMCA4NSIgc3Ryb2tlPSIjMDA5Nzc2IiBzdHJva2Utd2lkdGg9IjIuMTUiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik0xMCA5MiBMMTMuNSA4NCA2LjUgODRaIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMCIgZmlsbD0iIzAwOTc3NiIgLz4KPGNpcmNsZSBjeD0iMjkiIGN5PSI1NSIgcj0iMi44NSIgZmlsbD0iIzFiMzQzNSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPHRleHQgeD0iMjUiIHk9IjY5IiBmb250LXNpemU9IjE0LjciIGZpbGw9IiMxMDI5MjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc3R5bGU9Iml0YWxpYyI+TzwvdGV4dD4KPHRleHQgeD0iMjkiIHk9IjExMSIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzEwMjkyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTwvdGV4dD4KPGNpcmNsZSBjeD0iODMiIGN5PSI1NSIgcj0iMTkiIGZpbGw9IiNkY2YzZWQiIHN0cm9rZT0iIzFiMzQzNSIgc3Ryb2tlLXdpZHRoPSIxLjMiLz4KPGNpcmNsZSBjeD0iODMiIGN5PSI1NSIgcj0iMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjEiLz4KPHBhdGggZD0iTTgzIDU1IEw4MyAyNSIgc3Ryb2tlPSIjMDA5Nzc2IiBzdHJva2Utd2lkdGg9IjIuMTUiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik04MyAxOCBMNzkuNSAyNiA4Ni41IDI2WiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjAiIGZpbGw9IiMwMDk3NzYiIC8+CjxjaXJjbGUgY3g9IjgzIiBjeT0iNTUiIHI9IjIuODUiIGZpbGw9IiMxYjM0MzUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjx0ZXh0IHg9Ijc5IiB5PSI2OSIgZm9udC1zaXplPSIxNC43IiBmaWxsPSIjMTAyOTI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXN0eWxlPSJpdGFsaWMiPk88L3RleHQ+Cjx0ZXh0IHg9IjgzIiB5PSIxMTEiIGZvbnQtc2l6ZT0iMTkiIGZpbGw9IiMxMDI5MjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjI8L3RleHQ+CjxjaXJjbGUgY3g9IjEzOSIgY3k9IjU1IiByPSIxOSIgZmlsbD0iI2RjZjNlZCIgc3Ryb2tlPSIjMWIzNDM1IiBzdHJva2Utd2lkdGg9IjEuMyIvPgo8Y2lyY2xlIGN4PSIxMzkiIGN5PSI1NSIgcj0iMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjEiLz4KPHBhdGggZD0iTTE1Mi44NTY0MDY0NjA1NTEwMyA0MiBMMTgyLjg2IDQyIiBzdHJva2U9IiMwMDk3NzYiIHN0cm9rZS13aWR0aD0iMi4xNSIgZmlsbD0ibm9uZSIgLz4KPHBhdGggZD0iTTE4OS44NTY0MDY0NjA1NTEwMyA0MiBMMTgxLjg2IDM4LjUgMTgxLjg2IDQ1LjVaIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMCIgZmlsbD0iIzAwOTc3NiIgLz4KPGNpcmNsZSBjeD0iMTM5IiBjeT0iNTUiIHI9IjIuODUiIGZpbGw9IiMxYjM0MzUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjx0ZXh0IHg9IjEzNSIgeT0iNjkiIGZvbnQtc2l6ZT0iMTQuNyIgZmlsbD0iIzEwMjkyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zdHlsZT0iaXRhbGljIj5PPC90ZXh0Pgo8dGV4dCB4PSIxMzkiIHk9IjExMSIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzEwMjkyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzwvdGV4dD4KPGNpcmNsZSBjeD0iMjEzIiBjeT0iNTUiIHI9IjE5IiBmaWxsPSIjZGNmM2VkIiBzdHJva2U9IiMxYjM0MzUiIHN0cm9rZS13aWR0aD0iMS4zIi8+CjxjaXJjbGUgY3g9IjIxMyIgY3k9IjU1IiByPSIxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuMSIvPgo8cGF0aCBkPSJNMTk0IDU1IEwxOTQgODUiIHN0cm9rZT0iIzAwOTc3NiIgc3Ryb2tlLXdpZHRoPSIyLjE1IiBmaWxsPSJub25lIiAvPgo8cGF0aCBkPSJNMTk0IDkyIEwxOTcuNSA4NCAxOTAuNSA4NFoiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwIiBmaWxsPSIjMDA5Nzc2IiAvPgo8cGF0aCBkPSJNMjMyIDU1IEwyMzIgODUiIHN0cm9rZT0iIzAwOTc3NiIgc3Ryb2tlLXdpZHRoPSIyLjE1IiBmaWxsPSJub25lIiAvPgo8cGF0aCBkPSJNMjMyIDkyIEwyMzUuNSA4NCAyMjguNSA4NFoiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwIiBmaWxsPSIjMDA5Nzc2IiAvPgo8Y2lyY2xlIGN4PSIyMTMiIGN5PSI1NSIgcj0iMi44NSIgZmlsbD0iIzFiMzQzNSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPHRleHQgeD0iMjA5IiB5PSI2OSIgZm9udC1zaXplPSIxNC43IiBmaWxsPSIjMTAyOTI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXN0eWxlPSJpdGFsaWMiPk88L3RleHQ+Cjx0ZXh0IHg9IjIxMyIgeT0iMTExIiBmb250LXNpemU9IjE5IiBmaWxsPSIjMTAyOTI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj40PC90ZXh0Pgo8Y2lyY2xlIGN4PSIyNjgiIGN5PSI1NSIgcj0iMTkiIGZpbGw9IiNkY2YzZWQiIHN0cm9rZT0iIzFiMzQzNSIgc3Ryb2tlLXdpZHRoPSIxLjMiLz4KPGNpcmNsZSBjeD0iMjY4IiBjeT0iNTUiIHI9IjE2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS4xIi8+CjxwYXRoIGQ9Ik0yNDkgNTUgTDI4NyA1NSIgc3Ryb2tlPSIjMWIzNDM1IiBzdHJva2Utd2lkdGg9IjEuMiIgZmlsbD0ibm9uZSIgLz4KPHBhdGggZD0iTTI0OSA1NSBMMjQ5IDg1IiBzdHJva2U9IiMwMDk3NzYiIHN0cm9rZS13aWR0aD0iMi4xNSIgZmlsbD0ibm9uZSIgLz4KPHBhdGggZD0iTTI0OSA5MiBMMjUyLjUgODQgMjQ1LjUgODRaIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMCIgZmlsbD0iIzAwOTc3NiIgLz4KPHBhdGggZD0iTTI4MSA1NSBMMjgxIDg1IiBzdHJva2U9IiMwMDk3NzYiIHN0cm9rZS13aWR0aD0iMi4xNSIgZmlsbD0ibm9uZSIgLz4KPHBhdGggZD0iTTI4MSA5MiBMMjg0LjUgODQgMjc3LjUgODRaIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMCIgZmlsbD0iIzAwOTc3NiIgLz4KPGNpcmNsZSBjeD0iMjY4IiBjeT0iNTUiIHI9IjIuODUiIGZpbGw9IiMxYjM0MzUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjx0ZXh0IHg9IjI2NCIgeT0iNjkiIGZvbnQtc2l6ZT0iMTQuNyIgZmlsbD0iIzEwMjkyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zdHlsZT0iaXRhbGljIj5PPC90ZXh0Pgo8dGV4dCB4PSIyNjgiIHk9IjExMSIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzEwMjkyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NTwvdGV4dD4KPC9zdmc+Cg==",
+      "Пять схем. 1 — сила вниз по левой касательной. 2 — вверх через ось. 3 — горизонтально вправо ниже верхней точки. 4 — вниз по обеим касательным. 5 — вниз слева по касательной и справа ближе к центру."
+    ]
+  },
+  {
+    "id": "A8.11",
+    "q": "Диск закреплён на неподвижной оси, проходящей через $O$. К одной и той же точке $A$ поочерёдно прикладывают силы $\\vec F_1$, $\\vec F_2$ и $\\vec F_3$. Векторы показаны в одном масштабе. Какая сила даст наибольшее по модулю угловое ускорение?",
+    "choices": [
+      "$\\vec F_3$",
+      "$\\vec F_2$",
+      "$\\vec F_1$",
+      "Угловые ускорения одинаковы"
+    ],
+    "answer": 3,
+    "theory": "Момент силы создаёт только её составляющая, перпендикулярная радиусу. Если расстояние до оси равно $r$, то $|M|=rF_\\perp$ и $|\\varepsilon|=|M|/I$.",
+    "solution": "Точка $A$ находится прямо над $O$, поэтому радиус-вектор вертикален. У всех трёх стрелок одинаковая горизонтальная проекция. Именно она задаёт $F_\\perp$. Моменты сил равны, а момент инерции диска один и тот же. Значит, угловые ускорения одинаковы.",
+    "topic": "Момент силы",
+    "figure": [
+      "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgLTYgMjA3IDE4OCIgd2lkdGg9IjIwNyIgaGVpZ2h0PSIxODgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZm9udC1mYW1pbHk9IlRpbWVzIE5ldyBSb21hbiwgTGliZXJhdGlvbiBTZXJpZiwgc2VyaWYiIHJvbGU9ImltZyI+Cjx0aXRsZT7QotC+0YfQutCwIEEg0YDQsNGB0L/QvtC70L7QttC10L3QsCDQvdCwINCy0LXRgNGC0LjQutCw0LvQuCDQstGL0YjQtSDRhtC10L3RgtGA0LAgTy4g0JjQtyDQvdC10ZEg0L3QsNC/0YDQsNCy0LvQtdC90Ysg0YLRgNC4INGB0LjQu9GLINCy0L/RgNCw0LLQvi4gRuKCgSDQs9C+0YDQuNC30L7QvdGC0LDQu9GM0L3QsCwgRuKCgiDQuCBG4oKDINC90LDQv9GA0LDQstC70LXQvdGLINC90LDQutC70L7QvdC90L4g0LLQstC10YDRhS4g0JrQvtC90YbRiyDQstGB0LXRhSDRgdGC0YDQtdC70L7QuiDQu9C10LbQsNGCINC90LAg0L7QtNC90L7QuSDQstC10YDRgtC40LrQsNC70LguPC90aXRsZT4KPGNpcmNsZSBjeD0iODgiIGN5PSI5MyIgcj0iNzYiIGZpbGw9IiNkY2YzZWQiIHN0cm9rZT0iIzFiMzQzNSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KPGNpcmNsZSBjeD0iODgiIGN5PSI5MyIgcj0iNzMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjEiLz4KPGNpcmNsZSBjeD0iODgiIGN5PSI5MyIgcj0iMy4yIiBmaWxsPSIjMWIzNDM1IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIvPgo8dGV4dCB4PSI3NSIgeT0iMTA4IiBmb250LXNpemU9IjE5IiBmaWxsPSIjMTAyOTI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXN0eWxlPSJpdGFsaWMiPk88L3RleHQ+CjxwYXRoIGQ9Ik04OCA0NyBMMTU3IDQ3IiBzdHJva2U9IiMwMDk3NzYiIHN0cm9rZS13aWR0aD0iMi40IiBmaWxsPSJub25lIiAvPgo8cGF0aCBkPSJNMTY2IDQ3IEwxNTYgNDIuNCAxNTYgNTEuNloiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwIiBmaWxsPSIjMDA5Nzc2IiAvPgo8cGF0aCBkPSJNODggNDcgTDE1Ny4yNiAzMC4xMyIgc3Ryb2tlPSIjMDA5Nzc2IiBzdHJva2Utd2lkdGg9IjIuNCIgZmlsbD0ibm9uZSIgLz4KPHBhdGggZD0iTTE2NiAyOCBMMTU1LjIgMjUuOSAxNTcuMzcgMzQuODRaIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMCIgZmlsbD0iIzAwOTc3NiIgLz4KPHBhdGggZD0iTTg4IDQ3IEwxNTcuODcgMTMuODYiIHN0cm9rZT0iIzAwOTc3NiIgc3Ryb2tlLXdpZHRoPSIyLjQiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik0xNjYgMTAgTDE1NC45OSAxMC4xMyAxNTguOTQgMTguNDRaIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMCIgZmlsbD0iIzAwOTc3NiIgLz4KPGNpcmNsZSBjeD0iODgiIGN5PSI0NyIgcj0iMy4yIiBmaWxsPSIjMWIzNDM1IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIvPgo8dGV4dCB4PSI3NSIgeT0iNDkiIGZvbnQtc2l6ZT0iMTguNSIgZmlsbD0iIzEwMjkyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zdHlsZT0iaXRhbGljIj5BPC90ZXh0Pgo8dGV4dCB4PSIxODEiIHk9IjYxIiBmb250LXNpemU9IjE3LjUiIGZpbGw9IiMwMDc1NWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc3R5bGU9Iml0YWxpYyI+RjwvdGV4dD4KPHRleHQgeD0iMTg4LjM1IiB5PSI2NC41IiBmb250LXNpemU9IjExLjkiIGZpbGw9IiMwMDc1NWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE8L3RleHQ+CjxwYXRoIGQ9Ik0xNzYuNDUgNDkuMjc1IEwxODUuNTMgNDkuMjgiIHN0cm9rZT0iIzAwNzU1ZiIgc3Ryb2tlLXdpZHRoPSIxLjA1IiBmaWxsPSJub25lIiAvPgo8cGF0aCBkPSJNMTg4LjUyNSA0OS4yNzUgTDE4NC41MyA0Ni45OCAxODQuNTMgNTEuNThaIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMCIgZmlsbD0iIzAwNzU1ZiIgLz4KPHRleHQgeD0iMTgxIiB5PSIzNy41IiBmb250LXNpemU9IjE3LjUiIGZpbGw9IiMwMDc1NWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc3R5bGU9Iml0YWxpYyI+RjwvdGV4dD4KPHRleHQgeD0iMTg4LjM1IiB5PSI0MSIgZm9udC1zaXplPSIxMS45IiBmaWxsPSIjMDA3NTVmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yPC90ZXh0Pgo8cGF0aCBkPSJNMTc2LjQ1IDI1Ljc3NSBMMTg1LjUzIDI1Ljc4IiBzdHJva2U9IiMwMDc1NWYiIHN0cm9rZS13aWR0aD0iMS4wNSIgZmlsbD0ibm9uZSIgLz4KPHBhdGggZD0iTTE4OC41MjUgMjUuNzc1IEwxODQuNTMgMjMuNDggMTg0LjUzIDI4LjA4WiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjAiIGZpbGw9IiMwMDc1NWYiIC8+Cjx0ZXh0IHg9IjE4MSIgeT0iMTQiIGZvbnQtc2l6ZT0iMTcuNSIgZmlsbD0iIzAwNzU1ZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zdHlsZT0iaXRhbGljIj5GPC90ZXh0Pgo8dGV4dCB4PSIxODguMzUiIHk9IjE3LjUiIGZvbnQtc2l6ZT0iMTEuOSIgZmlsbD0iIzAwNzU1ZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzwvdGV4dD4KPHBhdGggZD0iTTE3Ni40NSAyLjI3NDk5OTk5OTk5OTk5ODYgTDE4NS41MyAyLjI3IiBzdHJva2U9IiMwMDc1NWYiIHN0cm9rZS13aWR0aD0iMS4wNSIgZmlsbD0ibm9uZSIgLz4KPHBhdGggZD0iTTE4OC41MjUgMi4yNzQ5OTk5OTk5OTk5OTg2IEwxODQuNTMgLTAuMDMgMTg0LjUzIDQuNTdaIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMCIgZmlsbD0iIzAwNzU1ZiIgLz4KPC9zdmc+Cg==",
+      "Точка A расположена на вертикали выше центра O. Из неё направлены три силы вправо. F₁ горизонтальна, F₂ и F₃ направлены наклонно вверх. Концы всех стрелок лежат на одной вертикали."
+    ]
+  },
+  {
+    "id": "A8.12",
+    "q": "К диску с неподвижной осью через точку $O$ поочерёдно прикладывают одну из трёх сил, показанных на рисунке. Под действием какой силы модуль углового ускорения будет наибольшим?",
+    "choices": [
+      "$\\vec F_1$",
+      "$\\vec F_2$",
+      "$\\vec F_3$",
+      "Угловые ускорения одинаковы"
+    ],
+    "answer": 0,
+    "theory": "При неизменном моменте инерции угловое ускорение по модулю пропорционально моменту силы, $|\\varepsilon|=Fd/I$.",
+    "solution": "Все три силы горизонтальны и равны по модулю. Их плечи — вертикальные расстояния от $O$ до линий действия сил. Выше всех проходит линия действия $\\vec F_1$, поэтому её плечо, момент и угловое ускорение максимальны.",
+    "topic": "Момент силы",
+    "figure": [
+      "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMTEgMTc2IiB3aWR0aD0iMjExIiBoZWlnaHQ9IjE3NiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuLCBMaWJlcmF0aW9uIFNlcmlmLCBzZXJpZiIgcm9sZT0iaW1nIj4KPHRpdGxlPtCi0YDQuCDRgNCw0LLQvdGL0LUg0LPQvtGA0LjQt9C+0L3RgtCw0LvRjNC90YvQtSDRgdC40LvRiyDQtNC10LnRgdGC0LLRg9GO0YIg0LLQv9GA0LDQstC+INC90LAg0YDQsNC30L3QvtC5INCy0YvRgdC+0YLQtSDQvdCw0LQgTy4g0KHQstC10YDRhdGDINCy0L3QuNC3INGA0LDRgdC/0L7Qu9C+0LbQtdC90YsgRuKCgSwgRuKCgiwgRuKCgy48L3RpdGxlPgo8Y2lyY2xlIGN4PSI4OCIgY3k9Ijg4IiByPSI3NiIgZmlsbD0iI2RjZjNlZCIgc3Ryb2tlPSIjMWIzNDM1IiBzdHJva2Utd2lkdGg9IjEuOCIvPgo8Y2lyY2xlIGN4PSI4OCIgY3k9Ijg4IiByPSI3MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEuMSIvPgo8Y2lyY2xlIGN4PSI4OCIgY3k9Ijg4IiByPSIzLjIiIGZpbGw9IiMxYjM0MzUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjx0ZXh0IHg9Ijc1IiB5PSIxMDMiIGZvbnQtc2l6ZT0iMTkiIGZpbGw9IiMxMDI5MjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc3R5bGU9Iml0YWxpYyI+TzwvdGV4dD4KPHBhdGggZD0iTTg4IDM1IEwxNjcgMzUiIHN0cm9rZT0iIzAwOTc3NiIgc3Ryb2tlLXdpZHRoPSIyLjQiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik0xNzYgMzUgTDE2NiAzMC40IDE2NiAzOS42WiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjAiIGZpbGw9IiMwMDk3NzYiIC8+CjxjaXJjbGUgY3g9Ijg4IiBjeT0iMzUiIHI9IjMuMSIgZmlsbD0iIzFiMzQzNSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiLz4KPHRleHQgeD0iMTg5IiB5PSIzNCIgZm9udC1zaXplPSIxNy41IiBmaWxsPSIjMDA3NTVmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXN0eWxlPSJpdGFsaWMiPkY8L3RleHQ+Cjx0ZXh0IHg9IjE5Ni4zNSIgeT0iMzcuNSIgZm9udC1zaXplPSIxMS45IiBmaWxsPSIjMDA3NTVmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xPC90ZXh0Pgo8cGF0aCBkPSJNMTg0LjQ1IDIyLjI3NSBMMTkzLjUzIDIyLjI4IiBzdHJva2U9IiMwMDc1NWYiIHN0cm9rZS13aWR0aD0iMS4wNSIgZmlsbD0ibm9uZSIgLz4KPHBhdGggZD0iTTE5Ni41MjUgMjIuMjc1IEwxOTIuNTMgMTkuOTcgMTkyLjUzIDI0LjU4WiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjAiIGZpbGw9IiMwMDc1NWYiIC8+CjxwYXRoIGQ9Ik04OCA1MyBMMTY3IDUzIiBzdHJva2U9IiMwMDk3NzYiIHN0cm9rZS13aWR0aD0iMi40IiBmaWxsPSJub25lIiAvPgo8cGF0aCBkPSJNMTc2IDUzIEwxNjYgNDguNCAxNjYgNTcuNloiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwIiBmaWxsPSIjMDA5Nzc2IiAvPgo8Y2lyY2xlIGN4PSI4OCIgY3k9IjUzIiByPSIzLjEiIGZpbGw9IiMxYjM0MzUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjx0ZXh0IHg9IjE4OSIgeT0iNTcuNSIgZm9udC1zaXplPSIxNy41IiBmaWxsPSIjMDA3NTVmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXN0eWxlPSJpdGFsaWMiPkY8L3RleHQ+Cjx0ZXh0IHg9IjE5Ni4zNSIgeT0iNjEiIGZvbnQtc2l6ZT0iMTEuOSIgZmlsbD0iIzAwNzU1ZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjwvdGV4dD4KPHBhdGggZD0iTTE4NC40NSA0NS43NzUgTDE5My41MyA0NS43OCIgc3Ryb2tlPSIjMDA3NTVmIiBzdHJva2Utd2lkdGg9IjEuMDUiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik0xOTYuNTI1IDQ1Ljc3NSBMMTkyLjUzIDQzLjQ4IDE5Mi41MyA0OC4wOFoiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwIiBmaWxsPSIjMDA3NTVmIiAvPgo8cGF0aCBkPSJNODggNzEgTDE2NyA3MSIgc3Ryb2tlPSIjMDA5Nzc2IiBzdHJva2Utd2lkdGg9IjIuNCIgZmlsbD0ibm9uZSIgLz4KPHBhdGggZD0iTTE3NiA3MSBMMTY2IDY2LjQgMTY2IDc1LjZaIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMCIgZmlsbD0iIzAwOTc3NiIgLz4KPGNpcmNsZSBjeD0iODgiIGN5PSI3MSIgcj0iMy4xIiBmaWxsPSIjMWIzNDM1IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIvPgo8dGV4dCB4PSIxODkiIHk9IjgxIiBmb250LXNpemU9IjE3LjUiIGZpbGw9IiMwMDc1NWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc3R5bGU9Iml0YWxpYyI+RjwvdGV4dD4KPHRleHQgeD0iMTk2LjM1IiB5PSI4NC41IiBmb250LXNpemU9IjExLjkiIGZpbGw9IiMwMDc1NWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjM8L3RleHQ+CjxwYXRoIGQ9Ik0xODQuNDUgNjkuMjc1IEwxOTMuNTMgNjkuMjgiIHN0cm9rZT0iIzAwNzU1ZiIgc3Ryb2tlLXdpZHRoPSIxLjA1IiBmaWxsPSJub25lIiAvPgo8cGF0aCBkPSJNMTk2LjUyNSA2OS4yNzUgTDE5Mi41MyA2Ni45OCAxOTIuNTMgNzEuNThaIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMCIgZmlsbD0iIzAwNzU1ZiIgLz4KPC9zdmc+Cg==",
+      "Три равные горизонтальные силы действуют вправо на разной высоте над O. Сверху вниз расположены F₁, F₂, F₃."
+    ]
+  },
+  {
+    "id": "A9.1",
+    "q": "Шарик абсолютно упруго ударяется о гладкую стенку. Сохраняется ли при ударе момент импульса шарика относительно каждой из точек $A$ и $B$?",
+    "choices": [
+      "Да",
+      "Нет"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "theory": "Момент импульса относительно точки сохраняется при ударе, если линия действия силы удара проходит через эту точку. Тогда плечо силы равно нулю.",
+    "solution": "Стенка действует на шарик по нормали в месте удара. Эта прямая проходит через $A$, поэтому момент импульса относительно $A$ сохраняется. Точка $B$ лежит в стороне от нормали. При отражении горизонтальная составляющая импульса меняет знак, вместе с ней меняет знак и момент импульса относительно $B$.",
+    "rows": [
+      "Точка $A$",
+      "Точка $B$"
+    ],
+    "topic": "Момент импульса",
+    "figure": [
+      "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjggMjEyIiB3aWR0aD0iMjY4IiBoZWlnaHQ9IjIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuLCBMaWJlcmF0aW9uIFNlcmlmLCBzZXJpZiIgcm9sZT0iaW1nIj4KPHRpdGxlPtCo0LDRgNC40Log0L7RgtGA0LDQttCw0LXRgtGB0Y8g0L7RgiDQstC10YDRgtC40LrQsNC70YzQvdC+0Lkg0YHRgtC10L3QutC4LiDQotC+0YfQutCwIEEg0L3QsNGF0L7QtNC40YLRgdGPINC90LAg0L3QvtGA0LzQsNC70Lgg0Log0YHRgtC10L3QutC1LCDQv9GA0L7QstC10LTRkdC90L3QvtC5INGH0LXRgNC10Lcg0LzQtdGB0YLQviDRg9C00LDRgNCwLiDQotC+0YfQutCwIEIg0YDQsNGB0L/QvtC70L7QttC10L3QsCDQvdCwINGB0YLQtdC90LrQtSDQvdC40LbQtSDQvNC10YHRgtCwINGD0LTQsNGA0LAuPC90aXRsZT4KPHJlY3QgeD0iNzYiIHk9IjEwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTkyIiByeD0iMi41IiBmaWxsPSIjZTNlZWViIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMS44Ii8+CjxwYXRoIGQ9Ik04NiAxOSBMNzggMTEiIHN0cm9rZT0iIzlhYWZhYiIgc3Ryb2tlLXdpZHRoPSIxLjI1IiBmaWxsPSJub25lIiAvPgo8cGF0aCBkPSJNODYgMjkgTDc4IDIxIiBzdHJva2U9IiM5YWFmYWIiIHN0cm9rZS13aWR0aD0iMS4yNSIgZmlsbD0ibm9uZSIgLz4KPHBhdGggZD0iTTg2IDM5IEw3OCAzMSIgc3Ryb2tlPSIjOWFhZmFiIiBzdHJva2Utd2lkdGg9IjEuMjUiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik04NiA0OSBMNzggNDEiIHN0cm9rZT0iIzlhYWZhYiIgc3Ryb2tlLXdpZHRoPSIxLjI1IiBmaWxsPSJub25lIiAvPgo8cGF0aCBkPSJNODYgNTkgTDc4IDUxIiBzdHJva2U9IiM5YWFmYWIiIHN0cm9rZS13aWR0aD0iMS4yNSIgZmlsbD0ibm9uZSIgLz4KPHBhdGggZD0iTTg2IDY5IEw3OCA2MSIgc3Ryb2tlPSIjOWFhZmFiIiBzdHJva2Utd2lkdGg9IjEuMjUiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik04NiA3OSBMNzggNzEiIHN0cm9rZT0iIzlhYWZhYiIgc3Ryb2tlLXdpZHRoPSIxLjI1IiBmaWxsPSJub25lIiAvPgo8cGF0aCBkPSJNODYgODkgTDc4IDgxIiBzdHJva2U9IiM5YWFmYWIiIHN0cm9rZS13aWR0aD0iMS4yNSIgZmlsbD0ibm9uZSIgLz4KPHBhdGggZD0iTTg2IDk5IEw3OCA5MSIgc3Ryb2tlPSIjOWFhZmFiIiBzdHJva2Utd2lkdGg9IjEuMjUiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik04NiAxMDkgTDc4IDEwMSIgc3Ryb2tlPSIjOWFhZmFiIiBzdHJva2Utd2lkdGg9IjEuMjUiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik04NiAxMTkgTDc4IDExMSIgc3Ryb2tlPSIjOWFhZmFiIiBzdHJva2Utd2lkdGg9IjEuMjUiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik04NiAxMjkgTDc4IDEyMSIgc3Ryb2tlPSIjOWFhZmFiIiBzdHJva2Utd2lkdGg9IjEuMjUiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik04NiAxMzkgTDc4IDEzMSIgc3Ryb2tlPSIjOWFhZmFiIiBzdHJva2Utd2lkdGg9IjEuMjUiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik04NiAxNDkgTDc4IDE0MSIgc3Ryb2tlPSIjOWFhZmFiIiBzdHJva2Utd2lkdGg9IjEuMjUiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik04NiAxNTkgTDc4IDE1MSIgc3Ryb2tlPSIjOWFhZmFiIiBzdHJva2Utd2lkdGg9IjEuMjUiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik04NiAxNjkgTDc4IDE2MSIgc3Ryb2tlPSIjOWFhZmFiIiBzdHJva2Utd2lkdGg9IjEuMjUiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik04NiAxNzkgTDc4IDE3MSIgc3Ryb2tlPSIjOWFhZmFiIiBzdHJva2Utd2lkdGg9IjEuMjUiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik04NiAxODkgTDc4IDE4MSIgc3Ryb2tlPSIjOWFhZmFiIiBzdHJva2Utd2lkdGg9IjEuMjUiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik04NiAxOTkgTDc4IDE5MSIgc3Ryb2tlPSIjOWFhZmFiIiBzdHJva2Utd2lkdGg9IjEuMjUiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik04NiAxMCBMODYgMjAyIiBzdHJva2U9IiMxYjM0MzUiIHN0cm9rZS13aWR0aD0iMi4yIiBmaWxsPSJub25lIiAvPgo8cGF0aCBkPSJNMTEgOTUgTDg2IDk1IiBzdHJva2U9IiMxYjM0MzUiIHN0cm9rZS13aWR0aD0iMS40IiBmaWxsPSJub25lIiAvPgo8cGF0aCBkPSJNODYgOTUgTDI0OCA5NSIgc3Ryb2tlPSIjMWIzNDM1IiBzdHJva2Utd2lkdGg9IjEuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWRhc2hhcnJheT0iNiA2Ii8+CjxwYXRoIGQ9Ik04NiA5NSBMMTkxIDQyLjUiIHN0cm9rZT0iIzAwOTc3NiIgc3Ryb2tlLXdpZHRoPSIyLjMiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik04NiA5NSBMMTkxIDE0Ny41IiBzdHJva2U9IiMwMDk3NzYiIHN0cm9rZS13aWR0aD0iMi4zIiBmaWxsPSJub25lIiAvPgo8cGF0aCBkPSJNMTkxIDQyLjUgTDExOS45NCA3OC4wMyIgc3Ryb2tlPSIjMDA5Nzc2IiBzdHJva2Utd2lkdGg9IjIuMyIgZmlsbD0ibm9uZSIgLz4KPHBhdGggZD0iTTExMSA4Mi41IEwxMjIuOTQgODEuNzggMTE4Ljc0IDczLjM4WiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjAiIGZpbGw9IiMwMDk3NzYiIC8+CjxwYXRoIGQ9Ik04NiA5NSBMMTYwLjA2IDEzMi4wMyIgc3Ryb2tlPSIjMDA5Nzc2IiBzdHJva2Utd2lkdGg9IjIuMyIgZmlsbD0ibm9uZSIgLz4KPHBhdGggZD0iTTE2OSAxMzYuNSBMMTYxLjI2IDEyNy4zOCAxNTcuMDYgMTM1Ljc4WiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjAiIGZpbGw9IiMwMDk3NzYiIC8+CjxjaXJjbGUgY3g9IjE5MSIgY3k9IjQyLjUiIHI9IjQuOCIgZmlsbD0iI2ZmYTc2MiIgc3Ryb2tlPSIjMWIzNDM1IiBzdHJva2Utd2lkdGg9IjEuMyIvPgo8Y2lyY2xlIGN4PSIxOTEiIGN5PSIxNDcuNSIgcj0iNC44IiBmaWxsPSIjZmZhNzYyIiBzdHJva2U9IiMxYjM0MzUiIHN0cm9rZS13aWR0aD0iMS4zIi8+CjxjaXJjbGUgY3g9IjI0OCIgY3k9Ijk1IiByPSIzLjMiIGZpbGw9IiMxYjM0MzUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxjaXJjbGUgY3g9Ijg2IiBjeT0iMTg0IiByPSIzLjMiIGZpbGw9IiMxYjM0MzUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjx0ZXh0IHg9IjI0OCIgeT0iODMiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMxMDI5MjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc3R5bGU9Iml0YWxpYyI+QTwvdGV4dD4KPHRleHQgeD0iMTAxIiB5PSIxOTAiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMxMDI5MjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc3R5bGU9Iml0YWxpYyI+QjwvdGV4dD4KPC9zdmc+Cg==",
+      "Шарик отражается от вертикальной стенки. Точка A находится на нормали к стенке, проведённой через место удара. Точка B расположена на стенке ниже места удара."
+    ]
+  },
+  {
+    "id": "A9.2",
+    "q": "Шарик на нити движется без трения по горизонтальной плоскости вокруг отверстия $O$. Нить тянут через отверстие, уменьшая радиус вращения. Как меняется каждая из указанных величин?",
+    "choices": [
+      "Увеличивается",
+      "Уменьшается",
+      "Не изменяется"
+    ],
+    "answer": [
+      2,
+      2,
+      0
+    ],
+    "theory": "Если сила направлена к центру, её момент относительно центра равен нулю. Поэтому момент импульса $L=mr v_\\tau$ сохраняется. Здесь $r$ — расстояние до центра, $v_\\tau$ — тангенциальная скорость.",
+    "solution": "Нить тянет шарик к $O$, её плечо всё время равно нулю. Момент силы и момент импульса не меняются. При уменьшении $r$ тангенциальная скорость $v_\\tau=\\frac{L}{mr}$ растёт. Сила натяжения совершает положительную работу при движении к центру, поэтому кинетическая энергия увеличивается.",
+    "rows": [
+      "Момент силы относительно $O$",
+      "Момент импульса относительно $O$",
+      "Кинетическая энергия"
+    ],
+    "topic": "Момент импульса",
+    "figure": [
+      "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNzUgMjMyIiB3aWR0aD0iMjc1IiBoZWlnaHQ9IjIzMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuLCBMaWJlcmF0aW9uIFNlcmlmLCBzZXJpZiIgcm9sZT0iaW1nIj4KPHRpdGxlPtCd0LjRgtGMINGB0L7QtdC00LjQvdGP0LXRgiDRiNCw0YDQuNC6INGBINC+0YLQstC10YDRgdGC0LjQtdC8IE8g0LIg0LPQvtGA0LjQt9C+0L3RgtCw0LvRjNC90L7QuSDQv9C70L7RgdC60L7RgdGC0LguINCS0YLQvtGA0L7QuSDQutC+0L3QtdGGINC90LjRgtC4INGC0Y/QvdGD0YIg0LLQvdC40LcsINGI0LDRgNC40Log0LTQstC40LbQtdGC0YHRjyDQv9C+INGB0L/QuNGA0LDQu9C4INC6INC+0YLQstC10YDRgdGC0LjRji48L3RpdGxlPgo8cGF0aCBkPSJNNTMgMTRIMjY0TDIyMiAxNzlIMTFaIiBzdHJva2U9IiMxYjM0MzUiIHN0cm9rZS13aWR0aD0iMS41NSIgZmlsbD0iI2VhZjZmMyIgLz4KPHBhdGggZD0iTTIyNCAxMDMgQzIxNCA0NSAxNzIgMjUgMTI4IDI1Qzc0IDI1IDQzIDcwIDU2IDExOSBDNjggMTY0IDEyOSAxNjMgMTQ3IDEzMyBDMTYwIDExMSAxNTggODUgMTIzIDgyIiBzdHJva2U9IiMwMDk3NzYiIHN0cm9rZS13aWR0aD0iMi41NSIgZmlsbD0ibm9uZSIgLz4KPHBhdGggZD0iTTExMSAxMTQgTDIyNCAxMDMiIHN0cm9rZT0iI2FkNTkxNSIgc3Ryb2tlLXdpZHRoPSIyLjA1IiBmaWxsPSJub25lIiAvPgo8cGF0aCBkPSJNMTExIDExNCBMMTExIDIxNCIgc3Ryb2tlPSIjYWQ1OTE1IiBzdHJva2Utd2lkdGg9IjIuMDUiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik0xMTEgMjIyIEwxMTUgMjEzIDEwNyAyMTNaIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMCIgZmlsbD0iI2FkNTkxNSIgLz4KPGNpcmNsZSBjeD0iMTExIiBjeT0iMTE0IiByPSIzLjUiIGZpbGw9IndoaXRlIiBzdHJva2U9IiMxYjM0MzUiIHN0cm9rZS13aWR0aD0iMS42Ii8+CjxjaXJjbGUgY3g9IjIyNCIgY3k9IjEwMyIgcj0iMy44IiBmaWxsPSIjMWIzNDM1IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIvPgo8Y2lyY2xlIGN4PSIxMjMiIGN5PSI4MiIgcj0iMy44IiBmaWxsPSIjMWIzNDM1IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIvPgo8dGV4dCB4PSI5OSIgeT0iMTA5IiBmb250LXNpemU9IjE5IiBmaWxsPSIjMTAyOTI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXN0eWxlPSJpdGFsaWMiPk88L3RleHQ+Cjx0ZXh0IHg9IjE0NSIgeT0iMjE4IiBmb250LXNpemU9IjIwIiBmaWxsPSIjYWQ1OTE1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7QvdC40YLRjDwvdGV4dD4KPC9zdmc+Cg==",
+      "Нить соединяет шарик с отверстием O в горизонтальной плоскости. Второй конец нити тянут вниз, шарик движется по спирали к отверстию."
+    ]
+  },
+  {
+    "id": "A9.3",
+    "q": "Частица массой $m$ движется по оси $x$ в положительном направлении со скоростью $v$. Её координата $x=b$, а расстояние $OO'=a$. Найдите модуль момента импульса относительно каждой точки.",
+    "choices": [
+      "$0$",
+      "$mva$",
+      "$mvb$"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "theory": "Модуль момента импульса частицы равен $L=mvd$, где $d$ — кратчайшее расстояние от выбранной точки до прямой, вдоль которой движется частица.",
+    "solution": "Точка $O$ лежит на оси $x$, поэтому плечо относительно неё равно нулю и $L_O=0$. Перпендикуляр от $O'$ до оси $x$ имеет длину $a$. Следовательно, $L_{O'}=mva$. Изменение координаты $b$ на эти расстояния не влияет.",
+    "rows": [
+      "Относительно $O$",
+      "Относительно $O'$"
+    ],
+    "topic": "Момент импульса",
+    "figure": [
+      "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMzUgMTg2IiB3aWR0aD0iMjM1IiBoZWlnaHQ9IjE4NiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuLCBMaWJlcmF0aW9uIFNlcmlmLCBzZXJpZiIgcm9sZT0iaW1nIj4KPHRpdGxlPtCi0L7Rh9C60LAgT+KAsiDQvdCw0YXQvtC00LjRgtGB0Y8g0L3QsCDRgNCw0YHRgdGC0L7Rj9C90LjQuCBhINC90LjQttC1INC90LDRh9Cw0LvQsCDQutC+0L7RgNC00LjQvdCw0YIgTy4g0KfQsNGB0YLQuNGG0LAg0LzQsNGB0YHRiyBtINCyINGC0L7Rh9C60LUgKGIsIDApINC00LLQuNC20LXRgtGB0Y8g0YHQviDRgdC60L7RgNC+0YHRgtGM0Y4gdiDQstC00L7Qu9GMINC/0L7Qu9C+0LbQuNGC0LXQu9GM0L3QvtCz0L4g0L3QsNC/0YDQsNCy0LvQtdC90LjRjyDQvtGB0LggeC48L3RpdGxlPgo8cGF0aCBkPSJNNDcgMTc0IEw0NyAyMCIgc3Ryb2tlPSIjMWIzNDM1IiBzdHJva2Utd2lkdGg9IjEuNyIgZmlsbD0ibm9uZSIgLz4KPHBhdGggZD0iTTQ3IDEzIEw0My4zIDIxIDUwLjcgMjFaIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMCIgZmlsbD0iIzFiMzQzNSIgLz4KPHBhdGggZD0iTTQ3IDg3IEwyMTcgODciIHN0cm9rZT0iIzFiMzQzNSIgc3Ryb2tlLXdpZHRoPSIxLjciIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik0yMjQgODcgTDIxNiA4My4zIDIxNiA5MC43WiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjAiIGZpbGw9IiMxYjM0MzUiIC8+Cjx0ZXh0IHg9IjM0IiB5PSIyNiIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzEwMjkyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zdHlsZT0iaXRhbGljIj55PC90ZXh0Pgo8dGV4dCB4PSIyMTgiIHk9IjEwNSIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzEwMjkyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zdHlsZT0iaXRhbGljIj54PC90ZXh0Pgo8dGV4dCB4PSIzMCIgeT0iOTMiIGZvbnQtc2l6ZT0iMTkiIGZpbGw9IiMxMDI5MjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc3R5bGU9Iml0YWxpYyI+TzwvdGV4dD4KPHRleHQgeD0iMjciIHk9IjE1MiIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzEwMjkyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zdHlsZT0iaXRhbGljIj5P4oCyPC90ZXh0Pgo8dGV4dCB4PSIzMiIgeT0iMTIyIiBmb250LXNpemU9IjIwIiBmaWxsPSIjMTAyOTI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXN0eWxlPSJpdGFsaWMiPmE8L3RleHQ+Cjx0ZXh0IHg9IjgyIiB5PSI4MCIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzEwMjkyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zdHlsZT0iaXRhbGljIj5iPC90ZXh0Pgo8Y2lyY2xlIGN4PSI0NyIgY3k9Ijg3IiByPSIzLjIiIGZpbGw9IiMxYjM0MzUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxjaXJjbGUgY3g9IjQ3IiBjeT0iMTQ4IiByPSIzLjIiIGZpbGw9IiMxYjM0MzUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxwYXRoIGQ9Ik0xMTcgODcgTDE2MSA4NyIgc3Ryb2tlPSIjMDA5Nzc2IiBzdHJva2Utd2lkdGg9IjIuNCIgZmlsbD0ibm9uZSIgLz4KPHBhdGggZD0iTTE3MCA4NyBMMTYwIDgyLjQgMTYwIDkxLjZaIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMCIgZmlsbD0iIzAwOTc3NiIgLz4KPHRleHQgeD0iMTE3IiB5PSI4MCIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzEwMjkyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zdHlsZT0iaXRhbGljIj5tPC90ZXh0Pgo8dGV4dCB4PSIxNjEiIHk9Ijc4IiBmb250LXNpemU9IjIxIiBmaWxsPSIjMDA3NTVmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXN0eWxlPSJpdGFsaWMiPnY8L3RleHQ+CjxwYXRoIGQ9Ik0xNTUgNjQgTDE2NiA2NCIgc3Ryb2tlPSIjMDA3NTVmIiBzdHJva2Utd2lkdGg9IjEuMTUiIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik0xNjkgNjQgTDE2NSA2MS43IDE2NSA2Ni4zWiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjAiIGZpbGw9IiMwMDc1NWYiIC8+CjxjaXJjbGUgY3g9IjExNyIgY3k9Ijg3IiByPSI0IiBmaWxsPSIjZmZhNzYyIiBzdHJva2U9IiMxYjM0MzUiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjwvc3ZnPgo=",
+      "Точка O′ находится на расстоянии a ниже начала координат O. Частица массы m в точке (b, 0) движется со скоростью v вдоль положительного направления оси x."
+    ]
+  },
+  {
+    "id": "A9.4",
+    "q": "Частица массой $m$ движется со скоростью $v$ параллельно оси $y$ в её положительном направлении. Прямая движения задана уравнением $x=b$, а расстояние $OO'=a$. Найдите модуль момента импульса относительно каждой точки.",
+    "choices": [
+      "$0$",
+      "$mva$",
+      "$mvb$"
+    ],
+    "answer": [
+      2,
+      2
+    ],
+    "theory": "Модуль момента импульса равен произведению модуля импульса $mv$ на плечо. Для вертикального движения плечо измеряют по горизонтали.",
+    "solution": "Точки $O$ и $O'$ лежат на оси $y$. От каждой из них до вертикальной прямой $x=b$ одно и то же расстояние $b$. Смещение на $a$ вдоль оси $y$ плечо не меняет. Поэтому $L_O=L_{O'}=mvb$.",
+    "rows": [
+      "Относительно $O$",
+      "Относительно $O'$"
+    ],
+    "topic": "Момент импульса",
+    "figure": [
+      "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMzUgMTg2IiB3aWR0aD0iMjM1IiBoZWlnaHQ9IjE4NiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuLCBMaWJlcmF0aW9uIFNlcmlmLCBzZXJpZiIgcm9sZT0iaW1nIj4KPHRpdGxlPtCi0L7Rh9C60LAgT+KAsiDQvdCw0YXQvtC00LjRgtGB0Y8g0L3QsCDRgNCw0YHRgdGC0L7Rj9C90LjQuCBhINC90LjQttC1INC90LDRh9Cw0LvQsCDQutC+0L7RgNC00LjQvdCw0YIgTy4g0KfQsNGB0YLQuNGG0LAg0LzQsNGB0YHRiyBtINCyINGC0L7Rh9C60LUgKGIsIDApINC00LLQuNC20LXRgtGB0Y8g0YHQviDRgdC60L7RgNC+0YHRgtGM0Y4gdiDQstC00L7Qu9GMINC/0L7Qu9C+0LbQuNGC0LXQu9GM0L3QvtCz0L4g0L3QsNC/0YDQsNCy0LvQtdC90LjRjyDQvtGB0LggeS48L3RpdGxlPgo8cGF0aCBkPSJNNDcgMTc0IEw0NyAyMCIgc3Ryb2tlPSIjMWIzNDM1IiBzdHJva2Utd2lkdGg9IjEuNyIgZmlsbD0ibm9uZSIgLz4KPHBhdGggZD0iTTQ3IDEzIEw0My4zIDIxIDUwLjcgMjFaIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMCIgZmlsbD0iIzFiMzQzNSIgLz4KPHBhdGggZD0iTTQ3IDg3IEwyMTcgODciIHN0cm9rZT0iIzFiMzQzNSIgc3Ryb2tlLXdpZHRoPSIxLjciIGZpbGw9Im5vbmUiIC8+CjxwYXRoIGQ9Ik0yMjQgODcgTDIxNiA4My4zIDIxNiA5MC43WiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjAiIGZpbGw9IiMxYjM0MzUiIC8+Cjx0ZXh0IHg9IjM0IiB5PSIyNiIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzEwMjkyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zdHlsZT0iaXRhbGljIj55PC90ZXh0Pgo8dGV4dCB4PSIyMTgiIHk9IjEwNSIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzEwMjkyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zdHlsZT0iaXRhbGljIj54PC90ZXh0Pgo8dGV4dCB4PSIzMCIgeT0iOTMiIGZvbnQtc2l6ZT0iMTkiIGZpbGw9IiMxMDI5MjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc3R5bGU9Iml0YWxpYyI+TzwvdGV4dD4KPHRleHQgeD0iMjciIHk9IjE1MiIgZm9udC1zaXplPSIxOSIgZmlsbD0iIzEwMjkyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zdHlsZT0iaXRhbGljIj5P4oCyPC90ZXh0Pgo8dGV4dCB4PSIzMiIgeT0iMTIyIiBmb250LXNpemU9IjIwIiBmaWxsPSIjMTAyOTI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXN0eWxlPSJpdGFsaWMiPmE8L3RleHQ+Cjx0ZXh0IHg9IjgyIiB5PSI4MCIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzEwMjkyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zdHlsZT0iaXRhbGljIj5iPC90ZXh0Pgo8Y2lyY2xlIGN4PSI0NyIgY3k9Ijg3IiByPSIzLjIiIGZpbGw9IiMxYjM0MzUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxjaXJjbGUgY3g9IjQ3IiBjeT0iMTQ4IiByPSIzLjIiIGZpbGw9IiMxYjM0MzUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxwYXRoIGQ9Ik0xMTcgODcgTDExNyA0MyIgc3Ryb2tlPSIjMDA5Nzc2IiBzdHJva2Utd2lkdGg9IjIuNCIgZmlsbD0ibm9uZSIgLz4KPHBhdGggZD0iTTExNyAzNCBMMTEyLjQgNDQgMTIxLjYgNDRaIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMCIgZmlsbD0iIzAwOTc3NiIgLz4KPHRleHQgeD0iMTE3IiB5PSIxMDciIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMxMDI5MjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc3R5bGU9Iml0YWxpYyI+bTwvdGV4dD4KPHRleHQgeD0iMTM0IiB5PSI0OSIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzAwNzU1ZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zdHlsZT0iaXRhbGljIj52PC90ZXh0Pgo8cGF0aCBkPSJNMTI4IDM1IEwxMzkgMzUiIHN0cm9rZT0iIzAwNzU1ZiIgc3Ryb2tlLXdpZHRoPSIxLjE1IiBmaWxsPSJub25lIiAvPgo8cGF0aCBkPSJNMTQyIDM1IEwxMzggMzIuNyAxMzggMzcuM1oiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIwIiBmaWxsPSIjMDA3NTVmIiAvPgo8Y2lyY2xlIGN4PSIxMTciIGN5PSI4NyIgcj0iNCIgZmlsbD0iI2ZmYTc2MiIgc3Ryb2tlPSIjMWIzNDM1IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8L3N2Zz4K",
+      "Точка O′ находится на расстоянии a ниже начала координат O. Частица массы m в точке (b, 0) движется со скоростью v вдоль положительного направления оси y."
+    ]
+  },
+  {
+    "id": "A9.5",
+    "q": "Человек сидит в центре карусели, вращающейся по инерции вокруг вертикальной оси, и держит длинный шест за середину. Как изменится частота вращения после того, как человек повернёт шест из вертикального положения в горизонтальное?",
+    "choices": [
+      "Увеличится",
+      "Уменьшится",
+      "Не изменится"
+    ],
+    "answer": 1,
+    "theory": "Если внешние силы не создают момента относительно оси вращения, момент импульса системы $L=I\\omega$ сохраняется. Здесь $I$ — момент инерции, $\\omega$ — угловая скорость.",
+    "solution": "Когда шест располагается горизонтально, его концы оказываются дальше от оси. Момент инерции системы увеличивается. При постоянном $L$ угловая скорость $\\omega=\\frac{L}{I}$ уменьшается. Вместе с ней уменьшается и частота $\\nu=\\frac{\\omega}{2\\pi}$.",
+    "topic": "Момент импульса"
+  },
+  {
+    "id": "A10.1",
+    "q": "Момент импульса тела относительно неподвижной оси изменяется по закону $L=ct^2$, где $c>0$. Какой график показывает зависимость результирующего момента сил $M$ от времени $t$?",
+    "choices": [
+      "График 1. Момент сил растёт от нуля со всё большим наклоном кривой.",
+      "График 2. Момент сил постоянен и положителен.",
+      "График 3. Момент сил растёт линейно от нуля.",
+      "График 4. Момент сил растёт от нуля со всё меньшим наклоном кривой."
+    ],
+    "answer": 2,
+    "theory": "Момент внешних сил относительно неподвижной оси равен производной момента импульса по времени $M=\\frac{dL}{dt}$.",
+    "solution": "Найдём производную заданной функции. Получаем $M=\\frac{d}{dt}(ct^2)=2ct$. В начальный момент $M=0$, а затем момент сил растёт пропорционально времени. Это прямая через начало координат на третьем графике.",
+    "topic": "Момент сил",
+    "graph": true
+  },
+  {
+    "id": "A10.2",
+    "q": "Однородный диск массой $M$ и радиусом $R$ вращается вокруг неподвижной оси, проходящей через его центр. С диска без проскальзывания сматывается нить с грузом массой $m$. Чему равно угловое ускорение диска? Трением в оси пренебречь.",
+    "choices": [
+      "$\\frac{2mgR}{m+M}$",
+      "$\\frac{mgR}{m+M}$",
+      "$\\frac{mgR}{M}$",
+      "$\\frac{2mg}{(M+2m)R}$"
+    ],
+    "answer": 3,
+    "theory": "Для груза действует второй закон Ньютона, для диска — уравнение вращения $TR=I\\varepsilon$, где $T$ — натяжение нити. Момент инерции диска $I=\\frac12 MR^2$. Без проскальзывания линейное ускорение груза $a=\\varepsilon R$.",
+    "solution": "Направим ось движения груза вниз. Тогда $mg-T=ma$. Из уравнения вращения получаем $T=\\frac12 Ma$. Значит, $mg=(m+\\frac{M}{2})a$. Линейное ускорение груза $a=\\frac{2mg}{M+2m}$. Делим его на радиус и находим угловое ускорение диска $\\varepsilon=\\frac{2mg}{(M+2m)R}$.\nВ исходном условии спрашивается линейное ускорение груза. Вариант Г даёт угловое ускорение диска, поэтому в вопросе уточнена искомая величина.",
+    "topic": "Угловое ускорение",
+    "figure": [
+      "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNzcgMjAwIiB3aWR0aD0iMTc3IiBoZWlnaHQ9IjIwMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuLCBMaWJlcmF0aW9uIFNlcmlmLCBzZXJpZiIgcm9sZT0iaW1nIj4KPHRpdGxlPtCd0LAg0LTQuNGB0Log0LzQsNGB0YHRiyBNINC4INGA0LDQtNC40YPRgdCwIFIg0YEg0L3QtdC/0L7QtNCy0LjQttC90L7QuSDQvtGB0YzRjiBPINC90LDQvNC+0YLQsNC90LAg0L3QuNGC0YwuINCh0L/RgNCw0LLQsCDQvdCwINC90LXQuSDQstC40YHQuNGCINCz0YDRg9C3INC80LDRgdGB0YsgbS48L3RpdGxlPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMxYjM0MzUiIHN0cm9rZS13aWR0aD0iMiI+CjxjaXJjbGUgY3g9IjY5IiBjeT0iNTgiIHI9IjQ4IiBmaWxsPSIjOGFlNWM1Ii8+CjxjaXJjbGUgY3g9IjY5IiBjeT0iNTgiIHI9IjQzIiBzdHJva2U9IiNmZmYiIG9wYWNpdHk9Ii42NSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KPHBhdGggZD0iTTIxIDU4SDY5TTExNyA1OFYxNTEiLz4KPGNpcmNsZSBjeD0iNjkiIGN5PSI1OCIgcj0iNSIgZmlsbD0iIzFiMzQzNSIgc3Ryb2tlPSJub25lIi8+PGNpcmNsZSBjeD0iNjkiIGN5PSI1OCIgcj0iMS43IiBmaWxsPSIjZmZmIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iOTgiIHk9IjE1MSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iMi41IiBmaWxsPSIjZmZhNzYyIiAvPgo8cGF0aCBkPSJNMTAxIDE1NEgxMzMiIHN0cm9rZT0iI2ZmZiIgb3BhY2l0eT0iLjYiLz4KPHBhdGggZD0iTTEwMSAxODZIMTMzIiBvcGFjaXR5PSIuMTIiIHN0cm9rZS13aWR0aD0iMi40Ii8+CjwvZz4KPGcgZm9udC1zdHlsZT0iaXRhbGljIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTAyOTI4Ij4KPHRleHQgeD0iNDQiIHk9IjUyIiBmb250LXNpemU9IjIxIj5SPC90ZXh0Pgo8dGV4dCB4PSI2OSIgeT0iODIiIGZvbnQtc2l6ZT0iMjEiPk88L3RleHQ+Cjx0ZXh0IHg9IjEzNyIgeT0iNDkiIGZvbnQtc2l6ZT0iMjIiPk08L3RleHQ+Cjx0ZXh0IHg9IjE1NCIgeT0iMTc3IiBmb250LXNpemU9IjIyIj5tPC90ZXh0Pgo8L2c+Cjwvc3ZnPgo=",
+      "На диск массы M и радиуса R с неподвижной осью O намотана нить. Справа на ней висит груз массы m."
+    ]
+  },
+  {
+    "id": "A10.3",
+    "q": "Однородный диск радиусом $R$ и массой $m$ может вращаться вокруг неподвижной оси, проходящей через центр перпендикулярно плоскости диска. За конец намотанной на диск нити тянут с постоянной силой $F$. Чему равно угловое ускорение диска?",
+    "choices": [
+      "$\\frac{F}{m}$",
+      "$\\frac{F}{mR}$",
+      "$\\frac{F}{2mR}$",
+      "$\\frac{2F}{mR}$"
+    ],
+    "answer": 3,
+    "theory": "Угловое ускорение равно отношению момента сил к моменту инерции $\\varepsilon=\\frac{M}{I}$. Для однородного диска относительно центральной оси $I=\\frac12 mR^2$.",
+    "solution": "Нить тянет диск по касательной к ободу. Плечо силы равно радиусу $R$, поэтому $M=FR$. Поделим на момент инерции диска и получим $\\varepsilon=\\frac{FR}{mR^2/2}=\\frac{2F}{mR}$.",
+    "topic": "Угловое ускорение"
+  },
+  {
+    "id": "A10.4",
+    "q": "Однородный стержень массой $m$ и длиной $\\ell$ подвешен за верхний конец. К нижнему концу вертикального стержня приложили горизонтальную силу $F$. Каково начальное угловое ускорение стержня?",
+    "choices": [
+      "$\\frac{3F}{m\\ell}$",
+      "$\\frac{12F}{m\\ell}$",
+      "$\\frac{F}{m\\ell}$",
+      "$\\frac{F}{3m\\ell}$"
+    ],
+    "answer": 0,
+    "theory": "Момент инерции однородного стержня относительно поперечной оси через его конец равен $I=\\frac13 m\\ell^2$. Момент силы равен произведению силы на её плечо.",
+    "solution": "Сила тяжести направлена вдоль стержня, поэтому её момент относительно подвеса равен нулю. Плечо горизонтальной силы равно $\\ell$. Тогда $M=F\\ell$ и $\\varepsilon=\\frac{F\\ell}{m\\ell^2/3}=\\frac{3F}{m\\ell}$.",
+    "topic": "Угловое ускорение",
+    "figure": [
+      "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjUgMTk1IiB3aWR0aD0iMTY1IiBoZWlnaHQ9IjE5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuLCBMaWJlcmF0aW9uIFNlcmlmLCBzZXJpZiIgcm9sZT0iaW1nIj4KPHRpdGxlPtCe0LTQvdC+0YDQvtC00L3Ri9C5INGB0YLQtdGA0LbQtdC90Ywg0L/QvtC00LLQtdGI0LXQvSDQsiDRgtC+0YfQutC1IE8uINCh0LjQu9CwIEYg0L/RgNC40LvQvtC20LXQvdCwINC6INC90LjQttC90LXQvNGDINC60L7QvdGG0YMg0Lgg0L3QsNC/0YDQsNCy0LvQtdC90LAg0LLQv9GA0LDQstC+LjwvdGl0bGU+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFiMzQzNSIgc3Ryb2tlLXdpZHRoPSIyIj4KPHBhdGggZD0iTTE5IDExSDc3VjIwSDE5WiIgZmlsbD0iI2UxZWNlOSIgc3Ryb2tlPSJub25lIi8+CjxwYXRoIGQ9Ik0yMCAyMGw4IC04TTMxIDIwbDggLThNNDIgMjBsOCAtOE01MyAyMGw4IC04TTY0IDIwbDggLTgiIHN0cm9rZT0iIzlhYWZhYiIgc3Ryb2tlLXdpZHRoPSIxLjMiLz4KPHBhdGggZD0iTTE4IDIwSDc4Ii8+CjxyZWN0IHg9IjQyIiB5PSIyMiIgd2lkdGg9IjEyIiBoZWlnaHQ9IjE0OCIgcng9IjIiIGZpbGw9IiM4YWU1YzUiLz48cGF0aCBkPSJNNDUgMjVWMTY3IiBzdHJva2U9IiNmZmYiIG9wYWNpdHk9Ii43IiBzdHJva2Utd2lkdGg9IjEuNiIvPgo8Y2lyY2xlIGN4PSI0OCIgY3k9IjIyIiByPSI1IiBmaWxsPSIjMWIzNDM1IiBzdHJva2U9Im5vbmUiLz48Y2lyY2xlIGN4PSI0OCIgY3k9IjIyIiByPSIxLjciIGZpbGw9IiNmZmYiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNNDggMTcwSDE0MSIgc3Ryb2tlPSIjMDA5Nzc2IiBzdHJva2Utd2lkdGg9IjIuOCIvPgo8cGF0aCBkPSJNMTQ4IDE3MGwtMTEgLTV2MTBaIiBmaWxsPSIjMDA5Nzc2IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTEyNyAxNDJoMTVtLTQgLTMgNCAzLTQgMyIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KPGNpcmNsZSBjeD0iNDgiIGN5PSIxNzAiIHI9IjMuNSIgZmlsbD0iIzFiMzQzNSIgc3Ryb2tlPSJub25lIi8+CjwvZz4KPGcgZm9udC1zdHlsZT0iaXRhbGljIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTAyOTI4Ij4KPHRleHQgeD0iMjEiIHk9IjQ0IiBmb250LXNpemU9IjIxIj5PPC90ZXh0Pgo8dGV4dCB4PSI2OCIgeT0iNzUiIGZvbnQtc2l6ZT0iMjMiPmw8L3RleHQ+Cjx0ZXh0IHg9IjE4IiB5PSIxMzciIGZvbnQtc2l6ZT0iMjIiPm08L3RleHQ+Cjx0ZXh0IHg9IjEzNCIgeT0iMTYwIiBmb250LXNpemU9IjIxIj5GPC90ZXh0Pgo8L2c+Cjwvc3ZnPgo=",
+      "Однородный стержень подвешен в точке O. Сила F приложена к нижнему концу и направлена вправо."
+    ]
+  },
+  {
+    "id": "A10.5",
+    "q": "Однородный стержень массой $m$ и длиной $\\ell$ подвешен за верхний конец $O$. К середине вертикального стержня приложили горизонтальную силу $F$. Чему равно начальное угловое ускорение стержня?",
+    "choices": [
+      "$\\frac{2F}{3m\\ell}$",
+      "$\\frac{3F}{2m\\ell}$",
+      "$\\frac{6F}{m\\ell}$",
+      "$\\frac{F}{2m\\ell}$"
+    ],
+    "answer": 1,
+    "theory": "Момент инерции зависит от положения оси вращения. Для однородного стержня с осью на конце $I=\\frac13 m\\ell^2$. Плечо силы отсчитывают от этой же оси до линии действия силы.",
+    "solution": "Расстояние от верхнего конца до центра масс равно $\\frac{\\ell}{2}$. Момент горизонтальной силы $M=\\frac{F\\ell}{2}$. Линия действия силы тяжести проходит через подвес. Получаем $\\varepsilon=\\frac{M}{I}=\\frac{3F}{2m\\ell}$.",
+    "topic": "Угловое ускорение",
+    "figure": [
+      "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjUgMTk1IiB3aWR0aD0iMTY1IiBoZWlnaHQ9IjE5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuLCBMaWJlcmF0aW9uIFNlcmlmLCBzZXJpZiIgcm9sZT0iaW1nIj4KPHRpdGxlPtCe0LTQvdC+0YDQvtC00L3Ri9C5INGB0YLQtdGA0LbQtdC90Ywg0L/QvtC00LLQtdGI0LXQvSDQt9CwINCy0LXRgNGF0L3QuNC5INC60L7QvdC10YYgTy4g0KHQuNC70LAgRiDQv9GA0LjQu9C+0LbQtdC90LAg0Log0YHQtdGA0LXQtNC40L3QtSDQuCDQvdCw0L/RgNCw0LLQu9C10L3QsCDQstC/0YDQsNCy0L4uPC90aXRsZT4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWIzNDM1IiBzdHJva2Utd2lkdGg9IjIiPgo8cGF0aCBkPSJNMTkgMTFINzdWMjBIMTlaIiBmaWxsPSIjZTFlY2U5IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTIwIDIwbDggLThNMzEgMjBsOCAtOE00MiAyMGw4IC04TTUzIDIwbDggLThNNjQgMjBsOCAtOCIgc3Ryb2tlPSIjOWFhZmFiIiBzdHJva2Utd2lkdGg9IjEuMyIvPgo8cGF0aCBkPSJNMTggMjBINzgiLz4KPHJlY3QgeD0iNDIiIHk9IjIyIiB3aWR0aD0iMTIiIGhlaWdodD0iMTQ4IiByeD0iMiIgZmlsbD0iIzhhZTVjNSIvPjxwYXRoIGQ9Ik00NSAyNVYxNjciIHN0cm9rZT0iI2ZmZiIgb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iMS42Ii8+CjxjaXJjbGUgY3g9IjQ4IiBjeT0iMjIiIHI9IjUiIGZpbGw9IiMxYjM0MzUiIHN0cm9rZT0ibm9uZSIvPjxjaXJjbGUgY3g9IjQ4IiBjeT0iMjIiIHI9IjEuNyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSJub25lIi8+CjxwYXRoIGQ9Ik00OCA5NkgxNDEiIHN0cm9rZT0iIzAwOTc3NiIgc3Ryb2tlLXdpZHRoPSIyLjgiLz4KPHBhdGggZD0iTTE0OCA5NmwtMTEgLTV2MTBaIiBmaWxsPSIjMDA5Nzc2IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTEyNyA2OGgxNW0tNCAtMyA0IDMtNCAzIiBzdHJva2Utd2lkdGg9IjEuNCIvPgo8Y2lyY2xlIGN4PSI0OCIgY3k9Ijk2IiByPSIzLjUiIGZpbGw9IiMxYjM0MzUiIHN0cm9rZT0ibm9uZSIvPgo8L2c+CjxnIGZvbnQtc3R5bGU9Iml0YWxpYyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzEwMjkyOCI+Cjx0ZXh0IHg9IjIxIiB5PSI0NCIgZm9udC1zaXplPSIyMSI+TzwvdGV4dD4KPHRleHQgeD0iNjgiIHk9Ijc1IiBmb250LXNpemU9IjIzIj5sPC90ZXh0Pgo8dGV4dCB4PSIxOCIgeT0iMTM3IiBmb250LXNpemU9IjIyIj5tPC90ZXh0Pgo8dGV4dCB4PSIxMzQiIHk9Ijg2IiBmb250LXNpemU9IjIxIj5GPC90ZXh0Pgo8L2c+Cjwvc3ZnPgo=",
+      "Однородный стержень подвешен за верхний конец O. Сила F приложена к середине и направлена вправо."
+    ]
+  },
+  {
+    "id": "A10.6",
+    "q": "Однородный диск массой $m$ и радиусом $R$ вращается вокруг неподвижной центральной оси. В середине радиуса перпендикулярно ему приложили силу $F$ в плоскости диска. Найдите модуль углового ускорения диска.",
+    "choices": [
+      "$\\frac{F}{mR}$",
+      "$\\frac{2F}{mR}$",
+      "$\\frac{3F}{mR}$",
+      "$\\frac{F}{2mR}$"
+    ],
+    "answer": 0,
+    "theory": "Момент силы по модулю равен $M=Fd$, где $d$ — кратчайшее расстояние от оси до линии действия силы. Момент инерции однородного диска относительно оси симметрии равен $I=\\frac12 mR^2$.",
+    "solution": "Силу приложили посередине радиуса, поэтому плечо $d=\\frac{R}{2}$. Получаем $M=\\frac{FR}{2}$. Разделим момент силы на момент инерции диска. Тогда $\\varepsilon=\\frac{FR/2}{mR^2/2}=\\frac{F}{mR}$.",
+    "topic": "Угловое ускорение",
+    "figure": [
+      "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjkgMTY1IiB3aWR0aD0iMjI5IiBoZWlnaHQ9IjE2NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuLCBMaWJlcmF0aW9uIFNlcmlmLCBzZXJpZiIgcm9sZT0iaW1nIj4KPHRpdGxlPtCh0LjQu9CwIEYg0L3QsNC/0YDQsNCy0LvQtdC90LAg0LLQv9GA0LDQstC+INC/0LXRgNC/0LXQvdC00LjQutGD0LvRj9GA0L3QviDQstC10YDRgtC40LrQsNC70YzQvdC+0LzRgyDRgNCw0LTQuNGD0YHRgyDQtNC40YHQutCwINC4INC/0YDQuNC70L7QttC10L3QsCDQvdCwINGA0LDRgdGB0YLQvtGP0L3QuNC4IFIvMiDQvtGCINGG0LXQvdGC0YDQsC48L3RpdGxlPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMxYjM0MzUiIHN0cm9rZS13aWR0aD0iMiI+CjxjaXJjbGUgY3g9IjgyIiBjeT0iODIiIHI9IjcyIiBmaWxsPSIjOGFlNWM1Ii8+CjxjaXJjbGUgY3g9IjgyIiBjeT0iODIiIHI9IjY3IiBzdHJva2U9IiNmZmYiIG9wYWNpdHk9Ii42NSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHBhdGggZD0iTTgyIDEwVjgyIi8+CjxjaXJjbGUgY3g9IjgyIiBjeT0iMTAiIHI9IjMuMiIgZmlsbD0iIzFiMzQzNSIgc3Ryb2tlPSJub25lIi8+CjxjaXJjbGUgY3g9IjgyIiBjeT0iODIiIHI9IjUiIGZpbGw9IiMxYjM0MzUiIHN0cm9rZT0ibm9uZSIvPjxjaXJjbGUgY3g9IjgyIiBjeT0iODIiIHI9IjEuNyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSJub25lIi8+CjxwYXRoIGQ9Ik03OCAyOWw4IC0yTTc4IDY1bDggLTIiIHN0cm9rZS13aWR0aD0iMS43Ii8+CjxwYXRoIGQ9Ik04MiA0NkgyMDkiIHN0cm9rZT0iIzAwOTc3NiIgc3Ryb2tlLXdpZHRoPSIyLjgiLz4KPHBhdGggZD0iTTIxNiA0NmwtMTEgLTV2MTBaIiBmaWxsPSIjMDA5Nzc2IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTE5NSAxOGgxNW0tNCAtMyA0IDMtNCAzIiBzdHJva2Utd2lkdGg9IjEuNCIvPgo8Y2lyY2xlIGN4PSI4MiIgY3k9IjQ2IiByPSIzLjgiIGZpbGw9IiMxYjM0MzUiIHN0cm9rZT0ibm9uZSIvPgo8L2c+CjxnIGZvbnQtc3R5bGU9Iml0YWxpYyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzEwMjkyOCI+Cjx0ZXh0IHg9IjYyIiB5PSI1NCIgZm9udC1zaXplPSIyMyI+UjwvdGV4dD4KPHRleHQgeD0iMjAyIiB5PSIzNiIgZm9udC1zaXplPSIyMiI+RjwvdGV4dD4KPHRleHQgeD0iODIiIHk9IjEyMiIgZm9udC1zaXplPSIyNCI+bTwvdGV4dD4KPC9nPgo8L3N2Zz4K",
+      "Сила F направлена вправо перпендикулярно вертикальному радиусу диска и приложена на расстоянии R/2 от центра."
+    ]
+  },
+  {
+    "id": "A10.7",
+    "q": "К нижнему концу вертикального невесомого стержня длиной $\\ell$ прикреплён маленький шарик массой $m$. Стержень подвешен за верхний конец. К середине стержня приложили горизонтальную силу $F$. Каково начальное угловое ускорение системы?",
+    "choices": [
+      "$\\frac{F}{m\\ell}$",
+      "$\\frac{F}{2m\\ell}$",
+      "$\\frac{2F}{m\\ell}$",
+      "$\\frac{2F}{3m\\ell}$"
+    ],
+    "answer": 1,
+    "theory": "Момент инерции точечной массы равен $I=mr^2$, где $r$ — расстояние от оси до массы. Плечо приложенной силы может отличаться от этого расстояния.",
+    "solution": "Шарик находится на расстоянии $\\ell$ от подвеса, поэтому $I=m\\ell^2$. Сила приложена на расстоянии $\\frac{\\ell}{2}$ и создаёт момент $M=\\frac{F\\ell}{2}$. В вертикальном положении момент силы тяжести равен нулю. Получаем $\\varepsilon=\\frac{M}{I}=\\frac{F}{2m\\ell}$.",
+    "topic": "Угловое ускорение",
+    "figure": [
+      "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjUgMTk1IiB3aWR0aD0iMTY1IiBoZWlnaHQ9IjE5NSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuLCBMaWJlcmF0aW9uIFNlcmlmLCBzZXJpZiIgcm9sZT0iaW1nIj4KPHRpdGxlPtCd0LXQstC10YHQvtC80YvQuSDRgdGC0LXRgNC20LXQvdGMINGBINGI0LDRgNC40LrQvtC8INC80LDRgdGB0YsgbSDQvdCwINC90LjQttC90LXQvCDQutC+0L3RhtC1INC30LDQutGA0LXQv9C70ZHQvSDQsiDRgtC+0YfQutC1IE8uINCT0L7RgNC40LfQvtC90YLQsNC70YzQvdCw0Y8g0YHQuNC70LAgRiDQv9GA0LjQu9C+0LbQtdC90LAg0Log0YHQtdGA0LXQtNC40L3QtSDRgdGC0LXRgNC20L3Rjy48L3RpdGxlPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMxYjM0MzUiIHN0cm9rZS13aWR0aD0iMiI+CjxwYXRoIGQ9Ik0xOSAxMUg3N1YyMEgxOVoiIGZpbGw9IiNlMWVjZTkiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNMjAgMjBsOCAtOE0zMSAyMGw4IC04TTQyIDIwbDggLThNNTMgMjBsOCAtOE02NCAyMGw4IC04IiBzdHJva2U9IiM5YWFmYWIiIHN0cm9rZS13aWR0aD0iMS4zIi8+CjxwYXRoIGQ9Ik0xOCAyMEg3OCIvPgo8cGF0aCBkPSJNNDggMjJWMTcwIiBzdHJva2Utd2lkdGg9IjQiLz48Y2lyY2xlIGN4PSI0OCIgY3k9IjE3MCIgcj0iMTEiIGZpbGw9IiNmZmE3NjIiLz4KPGNpcmNsZSBjeD0iNDgiIGN5PSIyMiIgcj0iNSIgZmlsbD0iIzFiMzQzNSIgc3Ryb2tlPSJub25lIi8+PGNpcmNsZSBjeD0iNDgiIGN5PSIyMiIgcj0iMS43IiBmaWxsPSIjZmZmIiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTQ4IDk2SDE0MSIgc3Ryb2tlPSIjMDA5Nzc2IiBzdHJva2Utd2lkdGg9IjIuOCIvPgo8cGF0aCBkPSJNMTQ4IDk2bC0xMSAtNXYxMFoiIGZpbGw9IiMwMDk3NzYiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNMTI3IDY4aDE1bS00IC0zIDQgMy00IDMiIHN0cm9rZS13aWR0aD0iMS40Ii8+CjxjaXJjbGUgY3g9IjQ4IiBjeT0iOTYiIHI9IjMuNSIgZmlsbD0iIzFiMzQzNSIgc3Ryb2tlPSJub25lIi8+CjwvZz4KPGcgZm9udC1zdHlsZT0iaXRhbGljIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTAyOTI4Ij4KPHRleHQgeD0iMjEiIHk9IjQ0IiBmb250LXNpemU9IjIxIj5PPC90ZXh0Pgo8dGV4dCB4PSI2OCIgeT0iNzUiIGZvbnQtc2l6ZT0iMjMiPmw8L3RleHQ+Cjx0ZXh0IHg9IjE4IiB5PSIxNzYiIGZvbnQtc2l6ZT0iMjIiPm08L3RleHQ+Cjx0ZXh0IHg9IjEzNCIgeT0iODYiIGZvbnQtc2l6ZT0iMjEiPkY8L3RleHQ+CjwvZz4KPC9zdmc+Cg==",
+      "Невесомый стержень с шариком массы m на нижнем конце закреплён в точке O. Горизонтальная сила F приложена к середине стержня."
+    ]
+  },
+  {
+    "id": "A10.8",
+    "q": "К концам стержня длиной $2R$ прикреплены два точечных груза массой $m$ каждый. Стержень жёстко соединён с блоком радиусом $r$ и вращается вокруг оси через середину стержня. К ободу блока по касательной приложена сила $F$. Чему равен модуль углового ускорения системы? Массами блока и стержня пренебречь.",
+    "choices": [
+      "$\\frac{Fr}{mR^2}$",
+      "$\\frac{Fr}{4mR^2}$",
+      "$\\frac{Fr}{2mR^2}$",
+      "$\\frac{2Fr}{mR^2}$"
+    ],
+    "answer": 2,
+    "theory": "Момент инерции системы равен сумме моментов инерции её частей относительно одной оси. Угловое ускорение находят по формуле $\\varepsilon=\\frac{M}{I}$.",
+    "solution": "Оба груза находятся на расстоянии $R$ от оси, поэтому $I=2mR^2$. Моменты сил тяжести грузов взаимно компенсируются. Плечо силы $F$ равно радиусу блока $r$, так что $M=Fr$. Отсюда $\\varepsilon=\\frac{Fr}{2mR^2}$.",
+    "topic": "Угловое ускорение",
+    "figure": [
+      "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjIgMTYwIiB3aWR0aD0iMjYyIiBoZWlnaHQ9IjE2MCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuLCBMaWJlcmF0aW9uIFNlcmlmLCBzZXJpZiIgcm9sZT0iaW1nIj4KPHRpdGxlPtCU0LLQsCDQs9GA0YPQt9CwINC80LDRgdGB0YsgbSDQt9Cw0LrRgNC10L/Qu9C10L3RiyDQvdCwINC60L7QvdGG0LDRhSDRgdGC0LXRgNC20L3RjyDQtNC70LjQvdC+0LkgMlIuINCSINGG0LXQvdGC0YDQtSBPINGA0LDRgdC/0L7Qu9C+0LbQtdC9INCx0LvQvtC6INGA0LDQtNC40YPRgdC+0Lwgci4g0J3QuNGC0Ywg0YHQv9GA0LDQstCwINGC0Y/QvdGD0YIg0LLQvdC40Lcg0YEg0YHQuNC70L7QuSBGLjwvdGl0bGU+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFiMzQzNSIgc3Ryb2tlLXdpZHRoPSIyIj4KPHBhdGggZD0iTTM5IDE1VjcwTTIyMyAxNVY3ME00MyAyMkgxMDhNMTU0IDIySDIxOSIgc3Ryb2tlPSIjNzg5NDhlIiBzdHJva2Utd2lkdGg9IjEuMzUiLz4KPHBhdGggZD0iTTM5IDIybDggLTMuMnY2LjRaTTIyMyAyMmwtOCAtMy4ydjYuNFoiIGZpbGw9IiM3ODk0OGUiIHN0cm9rZT0ibm9uZSIvPgo8Y2lyY2xlIGN4PSIxMzEiIGN5PSI3NyIgcj0iMzIiIGZpbGw9IiM4YWU1YzUiLz4KPGNpcmNsZSBjeD0iMTMxIiBjeT0iNzciIHI9IjI4IiBzdHJva2U9IiNmZmYiIG9wYWNpdHk9Ii42NSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KPHBhdGggZD0iTTM5IDc3SDIyMyIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxjaXJjbGUgY3g9IjM5IiBjeT0iNzciIHI9IjgiIGZpbGw9IiNmZmE3NjIiLz48Y2lyY2xlIGN4PSIyMjMiIGN5PSI3NyIgcj0iOCIgZmlsbD0iI2ZmYTc2MiIvPgo8cGF0aCBkPSJNMTMxIDc3bDE5IC0xOSIgc3Ryb2tlLXdpZHRoPSIxLjciLz4KPHBhdGggZD0iTTE1My42MyA1NC4zN2wtMy4xIDguNy01LjYtNS42WiIgZmlsbD0iIzFiMzQzNSIgc3Ryb2tlPSJub25lIi8+CjxjaXJjbGUgY3g9IjEzMSIgY3k9Ijc3IiByPSI1IiBmaWxsPSIjMWIzNDM1IiBzdHJva2U9Im5vbmUiLz48Y2lyY2xlIGN4PSIxMzEiIGN5PSI3NyIgcj0iMS43IiBmaWxsPSIjZmZmIiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTE2MyA3N1YxMzkiIHN0cm9rZT0iIzAwOTc3NiIgc3Ryb2tlLXdpZHRoPSIyLjgiLz4KPHBhdGggZD0iTTE2MyAxNTBsLTUgLTEyaDEwWiIgZmlsbD0iIzAwOTc3NiIgc3Ryb2tlPSJub25lIi8+CjxwYXRoIGQ9Ik0xNzYgMTIxaDE1bS00IC0zIDQgMy00IDMiIHN0cm9rZS13aWR0aD0iMS40Ii8+CjwvZz4KPGcgZm9udC1zdHlsZT0iaXRhbGljIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTAyOTI4Ij4KPHRleHQgeD0iMTMxIiB5PSIyOSIgZm9udC1zaXplPSIyMiI+MlI8L3RleHQ+Cjx0ZXh0IHg9IjE0IiB5PSI4MyIgZm9udC1zaXplPSIyMSI+bTwvdGV4dD4KPHRleHQgeD0iMjQ1IiB5PSI4MyIgZm9udC1zaXplPSIyMSI+bTwvdGV4dD4KPHRleHQgeD0iMTYzIiB5PSI1MSIgZm9udC1zaXplPSIyMiI+cjwvdGV4dD4KPHRleHQgeD0iMTI0IiB5PSI5OSIgZm9udC1zaXplPSIxOSI+TzwvdGV4dD4KPHRleHQgeD0iMTg0IiB5PSIxNDEiIGZvbnQtc2l6ZT0iMjEiPkY8L3RleHQ+CjwvZz4KPC9zdmc+Cg==",
+      "Два груза массы m закреплены на концах стержня длиной 2R. В центре O расположен блок радиусом r. Нить справа тянут вниз с силой F."
+    ]
+  },
+  {
+    "id": "A11.1",
+    "q": "Сплошной однородный шар массой $m$ катится без проскальзывания по горизонтальной поверхности. Скорость его центра равна $V$. Чему равна полная кинетическая энергия шара?",
+    "choices": [
+      "$\\frac{1}{2}mV^2$",
+      "$\\frac{3}{4}mV^2$",
+      "$\\frac{7}{10}mV^2$",
+      "$mV^2$"
+    ],
+    "answer": 2,
+    "theory": "Кинетическая энергия катящегося тела складывается из энергии движения центра масс $mV^2/2$ и энергии вращения вокруг него $I\\omega^2/2$. При качении без проскальзывания $\\omega=V/R$.",
+    "solution": "У сплошного шара $I=\\frac{2}{5}mR^2$. Подставим $\\omega=V/R$ и получим энергию вращения $\\frac{1}{5}mV^2$.\nПрибавим энергию поступательного движения. Итого $E_k=(\\frac{1}{2}+\\frac{1}{5})mV^2=\\frac{7}{10}mV^2$.",
+    "topic": "Энергия качения"
+  },
+  {
+    "id": "A11.2",
+    "q": "Тонкий обруч массой $m$ катится без проскальзывания по горизонтальной поверхности. Скорость его центра равна $V$. Чему равна полная кинетическая энергия обруча?",
+    "choices": [
+      "$\\frac{1}{2}mV^2$",
+      "$\\frac{3}{4}mV^2$",
+      "$\\frac{7}{10}mV^2$",
+      "$mV^2$"
+    ],
+    "answer": 3,
+    "theory": "Масса тонкого обруча сосредоточена на расстоянии $R$ от оси, поэтому его момент инерции равен $I=mR^2$. Кинетическая энергия включает движение центра масс и вращение вокруг него.",
+    "solution": "При качении без проскальзывания $\\omega=V/R$. Энергия вращения $I\\omega^2/2=mV^2/2$ равна энергии поступательного движения.\nСуммируем обе части и получаем $E_k=\\frac{1}{2}mV^2+\\frac{1}{2}mV^2=mV^2$.",
+    "topic": "Энергия качения"
+  },
+  {
+    "id": "A11.3",
+    "q": "Однородный диск массой $m$ катится без проскальзывания по горизонтальной поверхности. Скорость его центра равна $V$. Чему равна полная кинетическая энергия диска?",
+    "choices": [
+      "$\\frac{1}{2}mV^2$",
+      "$\\frac{3}{4}mV^2$",
+      "$\\frac{7}{10}mV^2$",
+      "$mV^2$"
+    ],
+    "answer": 1,
+    "theory": "При качении без проскальзывания скорость центра диска и угловая скорость связаны равенством $V=\\omega R$. Полная кинетическая энергия равна $E_k=mV^2/2+I\\omega^2/2$.",
+    "solution": "Момент инерции диска относительно оси симметрии равен $I=mR^2/2$. Энергия вращения равна $mR^2\\omega^2/4=mV^2/4$.\nПрибавим энергию движения центра масс $mV^2/2$. Получим $E_k=\\frac{3}{4}mV^2$.",
+    "topic": "Энергия качения"
+  },
+  {
+    "id": "A11.4",
+    "q": "Сплошной однородный цилиндр массой $m$ и радиусом $R$ вращается с угловой скоростью $\\omega$ вокруг неподвижной оси $Z$. Эта ось совпадает с одной из образующих боковой поверхности цилиндра. Чему равна его кинетическая энергия?",
+    "choices": [
+      "$m\\omega^2R^2$",
+      "$\\frac{m\\omega^2R^2}{2}$",
+      "$\\frac{m\\omega^2R^2}{4}$",
+      "$\\frac{3m\\omega^2R^2}{4}$"
+    ],
+    "answer": 3,
+    "theory": "Для вращения вокруг неподвижной оси $E_k=I_Z\\omega^2/2$. По теореме Штейнера при параллельном переносе оси из центра масс на расстояние $d$ момент инерции возрастает на $md^2$.",
+    "solution": "Образующая параллельна центральной оси и отстоит от неё на $R$. Поэтому $I_Z=\\frac{1}{2}mR^2+mR^2=\\frac{3}{2}mR^2$.\nПодставим этот момент инерции в формулу энергии. Получим $E_k=\\frac{3}{4}m\\omega^2R^2$.",
+    "topic": "Энергия вращения"
+  },
+  {
+    "id": "A11.5",
+    "q": "Сплошной однородный цилиндр катится без проскальзывания по горизонтальной поверхности. Чему равно отношение кинетической энергии вращательного движения к кинетической энергии поступательного движения?",
+    "choices": [
+      "$1$",
+      "$\\frac{1}{2}$",
+      "$\\frac{1}{3}$",
+      "$\\frac{1}{4}$"
+    ],
+    "answer": 1,
+    "theory": "Энергия вращения равна $E_{\\text{вр}}=I\\omega^2/2$, а энергия поступательного движения равна $E_{\\text{пост}}=mV^2/2$. При качении без проскальзывания $V=\\omega R$.",
+    "solution": "После деления энергий и сокращения $\\omega^2$ получаем $\\frac{E_{\\text{вр}}}{E_{\\text{пост}}}=\\frac{I}{mR^2}$.\nДля сплошного цилиндра $I=mR^2/2$, поэтому отношение равно $\\frac{1}{2}$.",
+    "topic": "Энергия качения"
+  },
+  {
+    "id": "A11.6",
+    "q": "Сплошной однородный шар массой $m$ и радиусом $R$ вращается с угловой скоростью $\\omega$ вокруг оси, проходящей через его центр. Какую работу нужно совершить, чтобы удвоить угловую скорость? Потерями энергии пренебрегите.",
+    "choices": [
+      "$\\frac{2}{5}mR^2\\omega^2$",
+      "$\\frac{3}{5}mR^2\\omega^2$",
+      "$\\frac{3}{10}mR^2\\omega^2$",
+      "$mR^2\\omega^2$"
+    ],
+    "answer": 1,
+    "theory": "Работа равна изменению кинетической энергии вращения. При постоянном моменте инерции энергия $E_k=I\\omega^2/2$ пропорциональна квадрату угловой скорости.",
+    "solution": "Для шара $I=\\frac{2}{5}mR^2$, поэтому начальная энергия $E_1=\\frac{1}{5}mR^2\\omega^2$. При удвоении угловой скорости энергия возрастает в четыре раза.\nТребуемая работа равна $A=4E_1-E_1=3E_1$, то есть $\\frac{3}{5}mR^2\\omega^2$.",
+    "topic": "Работа при вращении"
+  },
+  {
+    "id": "A11.7",
+    "q": "Сплошной однородный шар катится без проскальзывания по горизонтальной поверхности. Какую долю его полной кинетической энергии составляет энергия вращения?",
+    "choices": [
+      "$\\frac{5}{7}$",
+      "$\\frac{3}{7}$",
+      "$\\frac{2}{7}$",
+      "$\\frac{1}{7}$"
+    ],
+    "answer": 2,
+    "theory": "Чтобы найти долю энергии вращения, нужно разделить её на сумму энергий вращения и поступательного движения. У сплошного шара $I=\\frac{2}{5}mR^2$.",
+    "solution": "Подставим $\\omega=V/R$ в формулу энергии вращения. Получим $E_{\\text{вр}}=I\\omega^2/2=mV^2/5$. Энергия поступательного движения равна $mV^2/2$.\nНа вращение приходится $\\frac{1/5}{1/5+1/2}=\\frac{2}{7}$ полной энергии.",
+    "topic": "Энергия качения"
+  },
+  {
+    "id": "A11.8",
+    "q": "Сплошной однородный цилиндр катится без проскальзывания по горизонтальной поверхности. Какую долю полной кинетической энергии составляет энергия поступательного движения?",
+    "choices": [
+      "$\\frac{1}{3}$",
+      "$\\frac{2}{3}$",
+      "$\\frac{3}{4}$",
+      "$\\frac{1}{2}$"
+    ],
+    "answer": 1,
+    "theory": "Кинетическая энергия складывается из энергии поступательного движения $mV^2/2$ и энергии вращения $I\\omega^2/2$. У сплошного цилиндра $I=mR^2/2$.",
+    "solution": "Так как $\\omega=V/R$, на вращение приходится $mV^2/4$. Полная энергия равна $mV^2/2+mV^2/4=3mV^2/4$.\nДоля поступательного движения равна $\\frac{1/2}{3/4}=\\frac{2}{3}$.",
+    "topic": "Энергия качения"
+  },
+  {
+    "id": "A11.9",
+    "q": "Сплошной и полый цилиндры одинаковой массы и одинакового наружного радиуса вкатываются без проскальзывания на горку. Начальные скорости их центров одинаковы. Какой цилиндр поднимется выше, если потерь энергии нет?",
+    "choices": [
+      "Выше поднимется сплошной цилиндр",
+      "Выше поднимется полый цилиндр",
+      "Оба поднимутся на одну и ту же высоту"
+    ],
+    "answer": 1,
+    "theory": "При подъёме без потерь начальная кинетическая энергия переходит в потенциальную. В момент остановки $mgh=mV^2/2+I\\omega^2/2$.",
+    "solution": "Значения $V$ и $R$ совпадают, поэтому угловые скорости $\\omega=V/R$ тоже одинаковы. У полого цилиндра масса распределена дальше от оси, и момент инерции больше.\nПри одинаковой энергии поступательного движения полый цилиндр запасает больше энергии вращения. Поэтому он поднимется выше.",
+    "topic": "Энергия качения"
+  },
+  {
+    "id": "A11.10",
+    "q": "Сплошной однородный шар и тонкостенная полая сфера одинаковой массы и радиуса вкатываются без проскальзывания на горку. Начальные скорости их центров одинаковы. Как соотносятся высоты подъёма, если потерь энергии нет?",
+    "choices": [
+      "Выше поднимется шар",
+      "Оба тела поднимутся на одну и ту же высоту",
+      "Выше поднимется полая сфера",
+      "Высоту подъёма тел невозможно определить"
+    ],
+    "answer": 2,
+    "theory": "При качении без проскальзывания $\\omega=V/R$. К моменту остановки вся энергия поступательного движения и вращения переходит в потенциальную энергию $mgh$.",
+    "solution": "У сплошного шара $I=\\frac{2}{5}mR^2$, а у тонкостенной сферы $I=\\frac{2}{3}mR^2$. Начальные угловые скорости равны, значит, энергия вращения $I\\omega^2/2$ у сферы больше.\nЭнергии поступательного движения одинаковы, поэтому полная энергия сферы больше. Сфера поднимется выше.",
+    "topic": "Энергия качения"
+  },
+  {
+    "id": "A11.11",
+    "q": "Чтобы раскрутить однородный диск массой $m_1$ и радиусом $R_1$ из состояния покоя до угловой скорости $\\omega$ вокруг оси симметрии, совершили работу $A_1$. Какая работа $A_2$ потребуется при тех же условиях для диска массой $m_2=m_1/2$ и радиусом $R_2=2R_1$? Потерями пренебрегите.",
+    "choices": [
+      "$A_2=2A_1$",
+      "$A_2=A_1$",
+      "$A_2=4A_1$",
+      "$A_2=\\frac{A_1}{2}$"
+    ],
+    "answer": 0,
+    "theory": "Работа при раскручивании из состояния покоя равна конечной кинетической энергии $A=I\\omega^2/2$. Для однородного диска $I=mR^2/2$.",
+    "solution": "При одинаковой угловой скорости работа пропорциональна $mR^2$. Уменьшение массы вдвое сокращает работу в два раза, а удвоение радиуса увеличивает её в четыре раза.\nОтсюда $\\frac{A_2}{A_1}=\\frac{1}{2}\\cdot 2^2=2$, то есть $A_2=2A_1$.",
+    "topic": "Работа при вращении",
+    "figure": [
+      "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTggMTgxIiB3aWR0aD0iMjU4IiBoZWlnaHQ9IjE4MSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuLCBMaWJlcmF0aW9uIFNlcmlmLCBzZXJpZiIgcm9sZT0iaW1nIj4KPHRpdGxlPtCU0LLQsCDQtNC40YHQutCwINGBINC+0LHRidC10Lkg0YPQs9C70L7QstC+0Lkg0YHQutC+0YDQvtGB0YLRjNGOIM+JLiDQoyDQstGC0L7RgNC+0LPQviDQtNC40YHQutCwINCy0LTQstC+0LUg0LHQvtC70YzRiNC1INGA0LDQtNC40YPRgSDQuCDQstC00LLQvtC1INC80LXQvdGM0YjQtSDQvNCw0YHRgdCwLjwvdGl0bGU+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFiMzQzNSIgc3Ryb2tlLXdpZHRoPSIyIj4KPHBhdGggZD0iTTEyNSA5VjExNSIgc3Ryb2tlPSIjNzg5NDhlIiBzdHJva2UtZGFzaGFycmF5PSI0IDYiIHN0cm9rZS13aWR0aD0iMS4zIi8+CjxlbGxpcHNlIGN4PSIxMjUiIGN5PSI0MyIgcng9IjQ0IiByeT0iMTUiIGZpbGw9IiM4YWU1YzUiLz4KPHBhdGggZD0iTTEyNSAxM1Y0M0gxNjkiIHN0cm9rZS13aWR0aD0iMS43Ii8+CjxjaXJjbGUgY3g9IjEyNSIgY3k9IjQzIiByPSIyLjkiIGZpbGw9IiMxYjM0MzUiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNNjUgMzZDNDQgNTUgNzAgNzYgMTEzIDc3IiBzdHJva2U9IiMwMDk3NzYiIHN0cm9rZS13aWR0aD0iMi41Ii8+CjxwYXRoIGQ9Ik0xMjMgNzdsLTExIC01IDAgMTBaIiBmaWxsPSIjMDA5Nzc2IiBzdHJva2U9Im5vbmUiLz4KPGVsbGlwc2UgY3g9IjEyNSIgY3k9IjE0MCIgcng9Ijg4IiByeT0iMzAiIGZpbGw9IiNmZmE3NjIiLz4KPHBhdGggZD0iTTEyNSA5OVYxNDBIMjEzIiBzdHJva2Utd2lkdGg9IjEuNyIvPgo8Y2lyY2xlIGN4PSIxMjUiIGN5PSIxNDAiIHI9IjIuOSIgZmlsbD0iIzFiMzQzNSIgc3Ryb2tlPSJub25lIi8+CjwvZz4KPGcgZm9udC1zdHlsZT0iaXRhbGljIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMTAyOTI4Ij4KPHRleHQgeD0iODAiIHk9IjIxIiBmb250LXNpemU9IjIxIj5tPHRzcGFuIGR5PSI0IiBmb250LXN0eWxlPSJub3JtYWwiIGZvbnQtc2l6ZT0iMTUiPjE8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMTg4IiB5PSI0NSIgZm9udC1zaXplPSIyMSI+Ujx0c3BhbiBkeT0iNCIgZm9udC1zdHlsZT0ibm9ybWFsIiBmb250LXNpemU9IjE1Ij4xPC90c3Bhbj48L3RleHQ+Cjx0ZXh0IHg9IjEzOSIgeT0iODQiIGZvbnQtc2l6ZT0iMjQiPs+JPC90ZXh0Pgo8dGV4dCB4PSIzMCIgeT0iMTE2IiBmb250LXNpemU9IjIxIj5tPHRzcGFuIGR5PSI0IiBmb250LXN0eWxlPSJub3JtYWwiIGZvbnQtc2l6ZT0iMTUiPjI8L3RzcGFuPjwvdGV4dD4KPHRleHQgeD0iMjMyIiB5PSIxNDAiIGZvbnQtc2l6ZT0iMjEiPlI8dHNwYW4gZHk9IjQiIGZvbnQtc3R5bGU9Im5vcm1hbCIgZm9udC1zaXplPSIxNSI+MjwvdHNwYW4+PC90ZXh0Pgo8L2c+Cjwvc3ZnPgo=",
+      "Два диска с общей угловой скоростью ω. У второго диска вдвое больше радиус и вдвое меньше масса."
+    ]
+  },
+  {
+    "id": "A11.12",
+    "q": "Диск радиусом $R$ и массой $m$ может свободно вращаться вокруг неподвижной центральной оси. На диск намотана нить. За её конец тянут с постоянной силой $F$ по касательной к ободу. Чему равна кинетическая энергия диска после одного оборота, если вначале он покоился?",
+    "choices": [
+      "$FR$",
+      "$\\pi FR$",
+      "$2\\pi FR$",
+      "$4\\pi FR$"
+    ],
+    "answer": 2,
+    "theory": "Работа постоянного момента силы при повороте на угол $\\varphi$ в радианах равна $A=M\\varphi$. При отсутствии потерь эта работа равна приросту кинетической энергии.",
+    "solution": "Сила приложена по касательной, поэтому её плечо равно $R$, а момент равен $FR$. За один оборот диск поворачивается на $2\\pi$ радиан.\nНачальная энергия равна нулю, значит, $E_k=A=FR\\cdot2\\pi=2\\pi FR$.",
+    "topic": "Работа при вращении"
+  },
+  {
+    "id": "A11.13",
+    "q": "Однородный тонкий стержень массой $m$ и длиной $l$ подвешен за один конец. Его отклонили на $90^\\circ$ от вертикали и отпустили без начальной скорости. Чему равна угловая скорость стержня при прохождении положения равновесия? Трением пренебрегите.",
+    "choices": [
+      "$\\sqrt{\\frac{g}{l}}$",
+      "$\\sqrt{\\frac{12g}{l}}$",
+      "$\\sqrt{\\frac{6g}{l}}$",
+      "$\\sqrt{\\frac{3g}{l}}$"
+    ],
+    "answer": 3,
+    "theory": "При опускании центра масс на высоту $h$ потенциальная энергия уменьшается на $mgh$. Эта энергия переходит в энергию вращения $I\\omega^2/2$. Момент инерции стержня относительно оси через его конец равен $ml^2/3$.",
+    "solution": "При переходе из горизонтального положения в вертикальное центр масс опускается на $l/2$. Из сохранения энергии получаем $mg\\frac{l}{2}=\\frac{ml^2\\omega^2}{6}$.\nСократим массу и длину. Тогда $\\omega^2=3g/l$, откуда $\\omega=\\sqrt{3g/l}$.",
+    "topic": "Энергия вращения"
   }
 ];
 </script>
@@ -1435,7 +2111,8 @@ function graph(topic, index, label) {
     'A4.3':['Fₓ','t','M33 76Q39 29 129 23','M33 89L116 21','M33 29L113 89','M33 49H132'],
     'A7.4':['Eₚ','t','M33 89Q71 88 81 21 91 88 129 89','M33 89L81 21 129 89',down,vee],
     'A7.5':['Eₖ','t','M33 23Q73 25 81 89 89 25 129 23',down,up,vee],
-    'A7.6':['E','t','M33 41H131',up,down,vee]
+    'A7.6':['E','t','M33 41H131',up,down,vee],
+    'A10.1':['M','t','M33 89C91 83 105 60 124 22','M33 56H135','M33 89L120 22','M33 89C60 32 77 26 128 22']
   };
   const [y,x,...curves]=sets[topic];
   let d=curves[index], ticks='', marks='';
@@ -1499,6 +2176,33 @@ const correct=i=>same(state.answers[i],questions[i].answer);
 const statusAt=i=>!answered(i)?'remaining':correct(i)?'right':'wrong';
 const no=i=>questions[i].id.replace('A','А').replace('B','В');
 const ids=()=>questions.map((v,i)=>i);
+const packNames={
+  A1:'Силы и законы Ньютона',A2:'Трение и реакция опоры',A3:'Связанные тела',
+  A4:'Импульс и центр масс',A5:'Сохранение импульса',A6:'Работа и мощность',
+  A7:'Механическая энергия',A8:'Момент инерции и момент силы',A9:'Момент импульса',
+  A10:'Угловое ускорение',A11:'Энергия вращения и качения',B1:'Расчётные задачи'
+};
+const packs=Object.entries(packNames).map(([id,title])=>{
+  const indices=ids().filter(i=>questions[i].id.startsWith(id+'.'));
+  return {id,title,indices,label:no(indices[0]).split('.')[0]};
+});
+function buildPacks(){
+  $('#packs').innerHTML=packs.map(({id,title,label})=>
+    '<a href="#'+id+'" data-pack="'+id+'" title="'+title+'" aria-label="Пакет '+label+'. '+title+'">'+label+'</a>'
+  ).join('');
+}
+function routeIndex(){
+  let id;
+  try{ id=decodeURIComponent(location.hash.slice(1)).toUpperCase().replace(/^А/,'A').replace(/^В/,'B') }catch{return -1}
+  if(!id.includes('.'))id+='.1';
+  return questions.findIndex(q=>q.id===id);
+}
+function followLink(){
+  const index=routeIndex();
+  if(index<0)return;
+  practice=[];
+  move(index);
+}
 const statusNames={remaining:'Без ответа',right:'Верно',wrong:'Ошибка'};
 function persist(){
   try{localStorage.setItem(key,JSON.stringify(state))}catch{notify('Браузер не разрешил сохранить прогресс.')}
@@ -1576,11 +2280,11 @@ function option(q,i,chosen,rowIndex){
 function answersView(q){
   const chosen=state.answers[state.current];
   if(q.rows){
-    return '<div class="pairs">'+q.rows.map((row,r)=>'<div class="pair" role="group" aria-labelledby="row-'+r+'"><div id="row-'+r+'">'+format(row)+'</div>'+
+    return '<div class="pairs '+(q.choices.length===3?'triples':'')+'">'+q.rows.map((row,r)=>'<div class="pair" role="group" aria-labelledby="row-'+r+'"><div id="row-'+r+'">'+format(row)+'</div>'+
       '<div class="pair-options">'+q.choices.map((_,i)=>option(q,i,(chosen||pending)[r],r)).join('')+'</div></div>').join('')+'</div>';
   }
   const compact=q.graph || ['A1.1','A1.5','A4.5','A7.2','B1.6'].includes(q.id) || (!['A2.4','A5.2','B1.9'].includes(q.id) && q.choices.every(c=>c.length<15 && !/[А-Яа-я]{4}/.test(c)));
-  const vertical=['A5.4','A2.6','A7.7'].includes(q.id);
+  const vertical=['A5.4','A2.6','A7.7','A8.1','A8.2','A9.5','A11.9','A11.10'].includes(q.id);
   return '<div class="options '+(q.graph?'graphs ':'')+(compact?'compact ':'')+(vertical?'stack':'')+'">'+
     q.choices.map((_,i)=>option(q,i,chosen)).join('')+'</div>';
 }
@@ -1595,10 +2299,14 @@ function feedback(q){
 }
 function render(){
   const q=current(), i=state.current, done=answered(i);
+  for(const a of document.querySelectorAll('[data-pack]')){
+    if(q.id.startsWith(a.dataset.pack+'.'))a.setAttribute('aria-current','true');
+    else a.removeAttribute('aria-current');
+  }
   const figure=q.figure?'<button class="diagram" data-do="zoom" aria-label="Увеличить рисунок"><img src="'+q.figure[0]+'" alt="'+q.figure[1]+'">'+icon('maximize',17)+'</button>':'';
   const next=stats().remaining===0 && done?'Итоги':i===total-1 && (done || stats().remaining>1)?'К пропущенным':i===total-1?'К началу':'Далее';
-  exercise.innerHTML='<div class="task-heading"><h2 id="question-title" tabindex="-1">Задача '+(i+1)+' <span>из '+total+'</span></h2><span class="tag">'+q.topic+'</span>'+iconButton('star','bookmark','В избранное','star',false,23)+'</div>'+
-    '<div class="prompt'+(q.figure?' illustrated':'')+'"><div>'+format(q.q)+'</div>'+figure+'</div>'+
+  exercise.innerHTML='<div class="task-heading"><h2 id="question-title" tabindex="-1">Задача '+(i+1)+' <span>из '+total+'</span></h2><span class="tag">'+no(i)+' · '+q.topic+'</span>'+iconButton('star','bookmark','В избранное','star',false,23)+'</div>'+
+    '<div class="prompt'+(q.figure?' illustrated':'')+(q.id==='A8.10'?' wide-diagram':'')+'"><div>'+format(q.q)+'</div>'+figure+'</div>'+
     '<div class="answer-caption">'+(q.rows?'Выберите ответ в каждой строке':'Выберите ответ')+'</div>'+
     '<div id="answers">'+answersView(q)+'</div>'+(done?feedback(q):'')+
     '<div class="actions"><button class="secondary" data-do="prev" '+(i===0?'disabled':'')+'>'+icon('prev',18)+'Назад</button>'+
@@ -1615,6 +2323,9 @@ function move(i){
   if(!Number.isInteger(i)||i<0||i>=total)return;
   if(modal.open)modal.close();
   state.current=i;page=Math.floor(i/pageSize);pending=[];
+  if(location.hash && routeIndex()!==i){
+    try { history.replaceState(null,'','#'+questions[i].id) } catch {}
+  }
   persist();render();
   $('#question-title').focus({preventScroll:true});
   if(exercise.getBoundingClientRect().top<0 || matchMedia('(max-width: 860px)').matches)exercise.scrollIntoView({block:'start'});
@@ -1661,8 +2372,7 @@ function summary(){
     '<button class="secondary full" data-do="reset">Начать заново</button>');
 }
 function allTasks(){
-  let sections=[['Силы и законы Ньютона',0,9],['Трение и реакция опоры',9,16],['Связанные тела',16,23],['Импульс и центр масс',23,31],['Сохранение импульса',31,40],['Работа и мощность',40,48],['Механическая энергия',48,55],['Расчётные задачи',55,67]];
-  openModal('Все задачи','<div class="collection">'+sections.map(([label,from,to])=>'<section><h3>'+label+'<small>'+no(from).split('.')[0]+'</small></h3>'+numberGrid(ids().slice(from,to))+'</section>').join('')+'</div>');
+  openModal('Все задачи','<div class="collection">'+packs.map(({label,title,indices})=>'<section><h3>'+label+' · '+title+'<small>'+indices.filter(answered).length+' / '+indices.length+'</small></h3>'+numberGrid(indices)+'</section>').join('')+'</div>');
 }
 function formulas(){
   const groups=[
@@ -1685,9 +2395,25 @@ function formulas(){
       ['Мгновенная мощность','$P=\\vec F\\cdot\\vec v$','Средняя мощность за время $\\Delta t$ равна $A/\\Delta t$.'],
       ['Кинетическая энергия','$E_k=\\frac{mv^2}{2}$','Её изменение равно работе всех сил.'],
       ['Потенциальная энергия','$U=mgh,\\quad U_{\\text{пруж}}=\\frac{kx^2}{2}$','Первое выражение относится к однородному полю тяжести, второе — к деформированной пружине.'],
-      ['Сохранение механической энергии','$E_k+U=\\mathrm{const}$','Выполняется при нулевой работе неконсервативных сил.']]]
+      ['Сохранение механической энергии','$E_k+U=\\mathrm{const}$','Выполняется при нулевой работе неконсервативных сил.']]],
+    ['Момент силы и момент инерции',[
+      ['Момент силы относительно точки','$\\vec M=\\vec r\\times\\vec F$','Модуль равен $M=Fd=rF\\sin\\alpha$. Плечо $d$ — расстояние от точки до линии действия силы.'],
+      ['Момент инерции','$I=\\sum_i m_i r_i^2$','Здесь $r_i$ — расстояние от каждой материальной точки до оси. По теореме Штейнера $I=I_c+md^2$, если параллельные оси разнесены на $d$ и одна проходит через центр масс.'],
+      ['Диск, цилиндр и обруч','$I_{\\text{диск}}=\\frac12 mR^2$','Формула относится к оси симметрии однородного диска или сплошного цилиндра. Для тонкого обруча $I=mR^2$.'],
+      ['Сплошной шар и полая сфера','$I_{\\text{шар}}=\\frac25 mR^2$','Для тонкостенной сферы $I=\\frac23 mR^2$. Оба тела вращаются вокруг диаметра.'],
+      ['Однородный тонкий стержень','$I_{\\text{конец}}=\\frac13 m\\ell^2$','Для поперечной оси через середину стержня $I_c=\\frac{1}{12}m\\ell^2$.']]],
+    ['Момент импульса и вращение',[
+      ['Момент импульса частицы','$\\vec L=\\vec r\\times\\vec p$','Модуль равен $mvd$, где $d$ — расстояние от выбранной точки до прямой, вдоль которой движется частица.'],
+      ['Уравнение моментов','$\\sum M_z=\\frac{dL_z}{dt}$','Если сумма внешних моментов относительно неподвижной оси равна нулю, момент импульса относительно неё сохраняется.'],
+      ['Угловое ускорение','$\\varepsilon=\\frac{\\sum M_z}{I}$','Для твёрдого тела, вращающегося вокруг неподвижной оси, $L_z=I\\omega$. Касательное ускорение на расстоянии $R$ от оси равно $\\varepsilon R$.']]],
+    ['Качение и энергия вращения',[
+      ['Энергия вращения','$E_{\\text{вр}}=\\frac{I\\omega^2}{2}$','При вращении вокруг неподвижной оси работа суммарного момента равна изменению энергии вращения.'],
+      ['Работа постоянного момента','$A=M_z\\Delta\\varphi$','Угол поворота выражают в радианах. За один оборот $\\Delta\\varphi=2\\pi$.'],
+      ['Качение без проскальзывания','$E_k=\\frac{mV^2}{2}+\\frac{I_c\\omega^2}{2}$','Скорость центра масс $V=\\omega R$. Момент инерции $I_c$ берут относительно оси вращения через центр масс.']]]
   ];
-  openModal('Формулы',groups.map(([name,items],j)=>'<details '+(!j?'open':'')+'><summary>'+name+icon('down',18)+'</summary>'+items.map(([title,math,txt])=>'<div class="law"><strong>'+title+'</strong><div>'+format(math,true)+'</div><p>'+format(txt)+'</p></div>').join('')+'</details>').join(''));
+  const index={A1:0,A2:1,A3:0,A4:2,A5:2,A6:3,A7:3,A8:4,A9:5,A10:5,A11:6,B1:2}[current().id.split('.')[0]];
+  const ordered=[groups[index],...groups.filter((_,j)=>j!==index)];
+  openModal('Формулы',ordered.map(([name,items],j)=>'<details '+(!j?'open':'')+'><summary>'+name+icon('down',18)+'</summary>'+items.map(([title,math,txt])=>'<div class="law"><strong>'+title+'</strong><div>'+format(math,true)+'</div><p>'+format(txt)+'</p></div>').join('')+'</details>').join(''));
 }
 function handle(action){
   const i=state.current;
@@ -1756,7 +2482,16 @@ document.addEventListener('keydown',e=>{
   else if(!current().rows && /^[1-5]$/.test(e.key))document.querySelectorAll('.option')[Number(e.key)-1]?.click();
 });
 document.querySelectorAll('[data-icon]').forEach(node=>node.outerHTML=icon(node.dataset.icon,node.dataset.icon==='cap'?22:19));
-setThemeIcon();render();
+buildPacks();
+$('#packs').addEventListener('click',e=>{
+  const anchor=e.target.closest('a');
+  if(anchor && anchor.hash===location.hash && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey){
+    e.preventDefault();followLink();
+  }
+});
+window.addEventListener('hashchange',followLink);
+setThemeIcon();
+if(routeIndex()>=0)followLink();else render();
 
 
 </script>
